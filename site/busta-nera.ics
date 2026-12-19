@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//La Busta Nera//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:busta-nera-2026@example.com
+DTSTAMP:20261202T020000Z
+DTSTART:20261218T183000Z
+DTEND:20261218T233000Z
+SUMMARY:La Busta Nera: cena a Villa Ardenghi
+LOCATION:[indirizzo della cena]
+DESCRIPTION:Gran Ballo d'Inverno del Conte Ottavio Ardenghi. Aperitivo alle 19:30. Abito elegante anni '20. Porta il telefono carico. https://example.com
+URL:https://example.com
+END:VEVENT
+END:VCALENDAR

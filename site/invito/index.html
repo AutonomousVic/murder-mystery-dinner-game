@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La Busta Nera · Cena con delitto</title>
+<meta name="description" content="Il Conte Ottavio Ardenghi la invita al Gran Ballo d’Inverno. Venerdì 18 dicembre 2026, San Miniato.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#102c2a">
+<meta name="format-detection" content="telephone=no,date=no,address=no">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="La Busta Nera">
+<meta property="og:description" content="Il Conte Ottavio Ardenghi la invita al Gran Ballo d’Inverno. Venerdì 18 dicembre 2026, San Miniato. Chi non verrà vedrà la sua busta aperta per prima.">
+<meta property="og:url" content="https://example.com/">
+<meta property="og:image" content="https://example.com/img/invito-deco.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/forum.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/cormorant-500i.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* Senza script la pagina mostra tutto. Con lo script parte chiusa, e chi l'ha già aperta la ritrova aperta. */
+document.documentElement.className='js';
+try{if(localStorage.getItem('busta-nera-aperta')==='1')document.documentElement.className='js gia';}catch(e){}
+</script>
+<style>
+@font-face{font-family:"Forum";font-weight:400;font-style:normal;font-display:swap;src:url(/fonts/forum.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:500;font-style:normal;font-display:swap;src:url(/fonts/cormorant-500.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:500;font-style:italic;font-display:swap;src:url(/fonts/cormorant-500i.woff2) format("woff2")}
+@font-face{font-family:"Jost";font-weight:100 900;font-style:normal;font-display:swap;src:url(/fonts/jost.woff2) format("woff2")}
+@font-face{font-family:"Firma";font-weight:400;font-style:normal;font-display:swap;src:url(/fonts/firma.woff2) format("woff2")}
+h1,h2,h3,p,ul,ol,dl,dd,blockquote{margin:0;padding:0}
+h1,h2,h3{font-weight:400;text-wrap:balance}
+ul,ol{list-style:none}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;color:inherit;touch-action:manipulation}
+a{touch-action:manipulation}
+:root {
+ --fondo:#102c2a;--rilievo:#17413c;--ottone:#be9c69;--ottone-chiaro:#ecd6ac;--ottone-scuro:#8a693b;
+ --crema:#fcf1dd;--inchiostro:#301e19;--seppia:#644d3c;--ceralacca:#701f27;--vino:#5f161e;
+ --carta:linear-gradient(#faefdf70,#faefdf70),url(/img/grana.png),linear-gradient(112deg,#f6ead7,#fff6e6 48%,#eddbc1);
+ --titoli:"Forum",Georgia,serif;--voce:"Cormorant Garamond",Georgia,serif;--ui:"Jost",system-ui,sans-serif;--mano:"Firma",cursive;
+ --bordo:clamp(10px,3vw,16px);
+ --s:1.28;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;color:var(--inchiostro);background-color:#09201f;background-image:linear-gradient(#0e2625a6,#0e2625a6),url(/img/grana.png),radial-gradient(ellipse at 50% 24%,#2b5148 0%,#143733 48%,#081d1c 93%);background-attachment:fixed;font:400 16px/1.45 var(--ui);-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+button{border:none;background:none;cursor:pointer;padding:0;appearance:none}
+button:disabled{cursor:default}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+a{color:inherit}
+:focus-visible{outline:3px solid #b05c39;outline-offset:3px}
+main{width:100%;padding:max(4px,env(safe-area-inset-top)) 0 max(4px,env(safe-area-inset-bottom))}
+.btn,.link,.tasto{display:inline-flex;justify-content:center;align-items:center;text-align:center;min-height:46px;cursor:pointer}
+.btn{width:100%;min-height:52px;padding:10px 18px;gap:12px;border:1px solid #b39563;border-radius:40px;color:var(--crema);background:linear-gradient(170deg,#85373b,#5f131c 75%);box-shadow:inset 0 1px 2px #ffeecc69,0 2px 3px #371e1440;font:500 22px/1.15 var(--voce);text-decoration:none}
+.btn:hover,.tasto:hover{filter:brightness(1.09)}
+.btn:active,.tasto:active{transform:translateY(1px)}
+.btn:disabled{opacity:.64}
+.link{color:var(--vino);font:500 16px/1.25 var(--ui);text-decoration:underline;text-underline-offset:4px;padding:7px;min-height:44px}
+.tasto{border:1px solid #977544;border-radius:30px;font:500 16px/1.25 var(--ui);padding:10px 16px;margin-top:12px;text-decoration:none}
+.tasto:hover{background:#dabd8933}
+.freccia{width:23px;height:18px}
+.nascosto{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.epoca{filter:grayscale(.85) sepia(.49) contrast(1.1) brightness(.96)}
+.sopra,.k,.campo label,.menu dt{color:var(--vino);text-transform:uppercase;letter-spacing:.18em;font:500 12px/1.4 var(--ui)}
+.voce{font:italic 500 21px/1.23 var(--voce)}
+/* Cornice, ventagli, carta e marchio. Gli elementi decorativi lasciano liberi i comandi. */
+.scena,.dentro{position:relative;isolation:isolate;margin:0 auto}
+.bordo{position:absolute;inset:calc(1.45 * var(--bordo)) var(--bordo);border:1px solid #e3c698;box-shadow:inset 0 0 0 4px var(--fondo),inset 0 0 0 5px #caab79,0 0 12px #020f0f55;pointer-events:none;z-index:3}
+.bordo .spigolo{position:absolute;width:clamp(38px,12vw,61px);aspect-ratio:1;top:0;left:0;background:linear-gradient(135deg,#102b29 49%,transparent 50%);color:var(--ottone);height:auto}
+.bordo .dx{left:auto;right:0;transform:scaleX(-1)}
+.bordo .giu{top:auto;bottom:0;transform:scaleY(-1)}
+.bordo .dx.giu{transform:scale(-1)}
+.bordo .fan{position:absolute;width:clamp(65px,20vw,96px);aspect-ratio:106/60;height:auto;left:50%;top:0;transform:translate(-50%,-44%);color:#ab794c;filter:drop-shadow(0 1px 1px #0007)}
+.bordo .base{top:auto;bottom:0;transform:translate(-50%,42%)}
+.linea{display:flex;align-items:center;justify-content:center;gap:9px;color:#865827;width:64%;margin:12px auto}
+.linea::before,.linea::after{content:"";height:1px;background:linear-gradient(90deg,transparent 0%,currentColor 40%);flex:1}
+.linea::after{transform:rotate(180deg)}
+.linea i{display:block;width:9px;height:9px;transform:rotate(45deg);border:1px solid currentColor;background:#6c2323;box-shadow:inset 0 0 0 2px #faedd5}
+.marchio{display:block;width:100%;aspect-ratio:169/33;background:linear-gradient(#832127,#4d0d13 62%,#7d2930);-webkit-mask:url(/img/logo.svg) center/contain no-repeat;mask:url(/img/logo.svg) center/contain no-repeat}
+.scena{width:min(100%,52svh + 36px,515px);min-width:min(100%,334px);min-height:calc(min(100svh,990px) - 8px - env(safe-area-inset-top) - env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;text-align:center;padding:clamp(50px,8.35svh,87px) 0 clamp(35px,6.1svh,62px)}
+.scena::before{content:"";position:absolute;inset:calc(1.45 * var(--bordo) + 6px) calc(var(--bordo) + 6px);background:var(--carta);box-shadow:inset 0 0 43px #98662728;z-index:-1}
+.titolo{width:83%}
+.titolo .sopra{font:600 clamp(14px,min(4.85vw,2.52svh),24px)/1.1 var(--voce);color:var(--fondo);letter-spacing:.24em}
+.titolo .voce{margin-top:5px;font-size:clamp(19px,min(6.7vw,3.54svh),34px);line-height:1.1;color:var(--fondo)}
+.cima{position:relative;width:min(87%,45svh);min-width:212px;aspect-ratio:440/404;display:grid;place-items:center}
+.veduta{position:absolute;inset:0;background:url(/img/raggiera.svg) center/contain no-repeat;pointer-events:none}
+.busta-posto{position:relative;width:77%;aspect-ratio:204/132;z-index:1}
+.busta{position:absolute;inset:0;perspective:700px;width:100%;height:100%;filter:drop-shadow(0 6px 5px #21160ed9)}
+.busta .ombra{position:absolute;left:1%;right:1%;bottom:-10%;height:16%;background:radial-gradient(closest-side,#04020291,transparent)}
+.b-dentro{position:absolute;inset:0;background:#e6d4b8;border:1px solid #845a31}
+.b-carta{position:absolute;top:7%;right:5%;bottom:4%;left:5%;display:block;padding-top:6%;font:400 clamp(14px,4vw,20px)/1.2 var(--titoli);letter-spacing:.12em;color:#411e1c;background:var(--carta);z-index:2;box-shadow:inset 0 0 0 1px #bdae86}
+.b-fronte,.b-lembo svg,.b-sigillo svg{position:absolute;inset:0;width:100%;height:100%}
+.b-fronte{z-index:3}
+.b-lembo{position:absolute;top:0;left:0;width:100%;height:58.9%;transform-origin:50% 0;z-index:4}
+.interno{opacity:0}
+.b-sigillo{position:absolute;left:32.7%;top:29.5%;width:34.6%;aspect-ratio:1;filter:drop-shadow(0 3px 3px #000a);z-index:5}
+.busta::after,.b-lembo::after{content:"";position:absolute;inset:0;background:url(/img/grana.png);opacity:.48;pointer-events:none}
+.busta::after{z-index:3;clip-path:polygon(0 0,50% 59%,100% 0,100% 100%,0 100%)}
+.b-lembo::after{clip-path:polygon(0 0,100% 0,50% 100%)}
+.velina{width:82%;color:var(--vino);margin-top:4px}
+.dove,.quando{font:600 clamp(20px,min(6.26vw,3.32svh),32px)/1.16 var(--voce)}
+.quando{font-size:clamp(17px,min(5.82vw,2.94svh),29px);margin-top:2px}
+.invita{margin:clamp(13px,2.9svh,31px) auto 0;width:95%}
+.invita .btn{font:600 clamp(23px,min(7.5vw,4svh),36px)/1.1 var(--voce);padding-block:clamp(6px,1.1svh,12px);min-height:46px}
+.rientro{font:600 clamp(18px,2.65svh,25px)/1.15 var(--voce);color:var(--fondo);text-decoration-color:#63503688}
+@media(min-height:990px){html.js:not(.gia) main{padding-block:calc((100svh - 982px)/2)}}
+@media(max-height:700px){.scena{padding-top:47px;padding-bottom:33px}.cima{width:min(87%,41svh)}.titolo .linea{margin-block:8px}.bordo .fan{width:62px}.bordo .spigolo{width:36px}.invita{margin-top:11px}}
+@media(max-height:595px){.scena{padding-top:43px;padding-bottom:30px}.titolo .linea{margin-block:6px}.titolo .voce{margin-top:1px}.cima{width:38svh}.invita{margin-top:8px}.invita .btn{min-height:44px}.rientro{padding:4px}}
+.js.gia .scena,html.js:not(.gia) .dentro,html:not(.js) :is(.invita,#sale,.filtri,.avanti,.piede .link,.azione){display:none}
+.js:not(.gia):not(.aperta) .b-sigillo{animation:posa .52s .12s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes posa{from{transform:scale(1.38) rotate(13deg);opacity:0}}
+.aperta .titolo,.aperta .veduta,.aperta .velina{animation:via .42s ease forwards}
+.aperta .busta-posto{transform:translateY(-28px);transition:transform 1s ease}
+.fresca .lettera{animation:sfila .65s cubic-bezier(.15,.83,.3,1) both}
+@keyframes sfila{from{transform:translateY(62px) scale(.84);opacity:0}to{transform:none;opacity:1}}
+/* Navigazione fra lettera, programma, ritratti e invito personale */
+.dentro{width:min(100%,650px);padding:clamp(42px,11vw,57px) calc(var(--bordo) + 10px) 57px}
+.dentro:has(#ruoli.attiva){width:min(100%,1000px)}
+.dentro>.bordo {box-shadow:inset 0 0 0 4px var(--fondo),inset 0 0 0 5px #caab79}
+.dentro .fan:not(.base){filter:sepia(.75) drop-shadow(0 1px 1px #0007)}
+.testata{width:min(68%,329px);margin:0 auto 4px}
+.testata .marchio{background:linear-gradient(165deg,#bb9462,#fff1ce 42%,#ca9d69 79%,#f2dfb6)}
+#sale{display:flex;justify-content:center;position:sticky;top:0;z-index:2;background:#14332ff7;border-bottom:1px solid #d5b674;backdrop-filter:blur(8px);margin-bottom:16px}
+#sale button{position:relative;width:min(23.3%,152px);color:var(--crema);font:600 clamp(15px,4.6vw,22px)/1.1 var(--voce);min-height:44px;padding:8px 0}
+#sale button:nth-child(3){width:min(30%,160px)}
+#sale button[aria-current],#sale button:hover{color:#f7d8a1}
+#sale [aria-current]::before{content:"";position:absolute;bottom:-1px;height:2px;inset-inline:1px;background:#edd1a5}
+#sale [aria-current]::after{content:"";position:absolute;width:6px;height:6px;left:calc(50% - 5px);bottom:-5px;background:#153833;transform:rotate(45deg);border:2px solid #edd1a5}
+.pannello{background:var(--carta);box-shadow:inset 0 0 45px #a0733924;padding:22px clamp(15px,4.4vw,27px) 24px;--taglio:12px;clip-path:polygon(0 var(--taglio),var(--taglio) var(--taglio),var(--taglio) 0,calc(100% - var(--taglio)) 0,calc(100% - var(--taglio)) var(--taglio),100% var(--taglio),100% calc(100% - var(--taglio)),calc(100% - var(--taglio)) calc(100% - var(--taglio)),calc(100% - var(--taglio)) 100%,var(--taglio) 100%,var(--taglio) calc(100% - var(--taglio)),0 calc(100% - var(--taglio)));outline:none}
+.js .pannello:not(.attiva){display:none}
+.js .attiva{animation:entra .28s ease-out}
+@keyframes entra{from{opacity:.7;transform:translateY(6px)}}
+.avanti{display:flex;max-width:380px;margin:22px auto 0;background:linear-gradient(174deg,#f6dfb1,#c49b65);color:#28190e;border-color:#967346;font:600 clamp(21px,5.7vw,27px)/1.1 var(--voce)}
+.piede{display:flex;flex-direction:column;align-items:center;color:#e5d7ba;margin-top:16px;font-size:15px;text-align:center}
+.piede .link{color:inherit;font-size:15px}
+.piede .ricciolo{display:none}
+.pannello h2,dialog h2{color:var(--vino);font:italic 500 clamp(31px,8.4vw,43px)/1.04 var(--voce);text-align:center}
+/* La lettera */
+#lettera{padding-top:0}
+.lettera{position:relative;padding:0 clamp(12px,3.8vw,22px) 27px;margin-top:clamp(78px,21vw,110px);border:1px solid #ad8c56;outline:1px solid #947043;outline-offset:3px;color:#351c15}
+.lettera::before,.raggi{content:"";position:absolute;left:50%;transform:translateX(-50%);background:repeating-conic-gradient(from 2deg,#9e722a 0 .45deg,transparent .6deg 9deg);mask-image:radial-gradient(closest-side,#000 95%,transparent);pointer-events:none}
+.lettera::before{height:clamp(150px,40vw,216px);width:min(105%,368px);top:0;transform:translate(-50%,-50%);clip-path:inset(0 0 50%)}
+.cammeo{position:relative;z-index:1;margin:0 auto;padding:4px;width:clamp(102px,29vw,152px);border-radius:50%;background:linear-gradient(110deg,#725336,#fbeac0,#b68546);border:1px solid #6c4722;box-shadow:0 2px 6px #40230e66;transform:translateY(-56%);margin-bottom:clamp(-101px,-19.8vw,-70px);overflow:hidden}
+.cammeo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:50%;clip-path:ellipse(49% 49%);transform:scale(1.02)}
+.lettera p{font:italic 500 clamp(20px,5.6vw,25px)/1.23 var(--voce);margin-top:11px}
+.lettera .casa,.lettera .luogo{font-size:clamp(17px,4.8vw,21px);margin:0}
+.lettera .saluto{margin-bottom:-7px}
+.lettera .linea{margin-block:14px}
+.lettera .congedo{text-align:right;font-size:clamp(18px,5.1vw,22px);margin-top:13px}
+.lettera .firma{font:400 clamp(32px,9vw,54px)/1 var(--mano);text-align:right;margin:0;white-space:nowrap;color:#241411}
+.firma span{display:inline-block;padding:6px 6px 8px;transform:rotate(-4deg)}
+.js .firma span{clip-path:inset(-50% 102% -50% -10%)}
+.js .firma.scritta span{clip-path:inset(-50% -10% -50% -10%);transition:clip-path 1.4s cubic-bezier(.45,0,.2,1) .18s}
+.timbro{position:absolute;width:clamp(50px,16vw,86px);height:auto;aspect-ratio:1;bottom:1px;left:3%;filter:drop-shadow(0 4px 3px #24100e75);transform:rotate(-9deg)}
+.biglietto{position:relative;z-index:1;width:70%;margin:-29px 2px 0 auto;max-width:305px;background:url(/img/grana.png),linear-gradient(150deg,#fff1d2,#e3c9a1);box-shadow:1px 4px 8px #36170655;transform:rotate(-5deg);padding:11px 9px 9px;text-align:center}
+.biglietto p{font:400 clamp(25px,7vw,36px)/1 var(--mano)}
+.programma,.blocco{text-align:center}
+.programma .k{margin-bottom:8px}
+.programma .ospite{font:italic 500 24px/1.26 var(--voce);margin-top:8px}
+.indirizzo{margin:4px auto;font-size:16px}
+.indicazioni{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.indicazioni .tasto{padding-inline:12px;margin-top:9px}
+.menu{text-align:left;margin:18px 4px 0}
+.menu>div,.sezione,.fila{border-top:1px solid #aa87476b;padding:14px 0 0;margin-top:15px}
+.menu dd{font-size:16px;line-height:1.4;margin-top:4px}
+#serata .blocco{margin:32px 4px 0}
+.atti{display:grid;gap:18px;margin-top:19px;text-align:left}
+.atti li{display:grid;grid-template-columns:42px 1fr;gap:12px}
+.atti .n{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--ottone-scuro);border-radius:50%;font:400 19px/1 var(--titoli);color:var(--vino)}
+.atti h3{font:600 23px/1.1 var(--voce);margin:3px 0 4px}
+/* Album e scheda */
+.invitati .sopra{display:none}
+.intro{max-width:34em;margin:8px auto 0;color:var(--seppia);font-size:15px;line-height:1.35}
+.filtri,.segmento{display:flex;justify-content:center;align-items:stretch}
+.filtri{width:100%;max-width:440px;margin:16px auto 21px;border-radius:30px;border:1px solid var(--ottone-scuro);box-shadow:inset 0 0 0 2px #c5a4754a}
+.filtri button{flex:1;min-height:44px;border-radius:30px;font:600 clamp(16px,4.55vw,20px)/1.05 var(--voce);text-decoration:none;padding:4px 2px}
+.filtri .link{border-left:1px solid var(--ottone);border-radius:0 30px 30px 0;flex:1.33}
+.segmento{flex:2}
+.filtri button[aria-pressed=true]{background:var(--fondo);color:var(--crema);box-shadow:inset 0 0 0 2px #caaa78}
+.galleria{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px clamp(11px,3.6vw,26px);max-width:485px;margin:auto}
+@media(min-width:680px){.galleria{grid-template-columns:repeat(3,minmax(0,1fr));max-width:780px}}
+@media(min-width:900px){.galleria{grid-template-columns:repeat(4,minmax(0,1fr));max-width:930px}}
+.galleria li{position:relative;min-width:0}
+.arcofoto{position:relative}
+.arcofoto,.arcofoto>img,.arcofoto::before{clip-path:polygon(0 8%,5% 8%,5% 4%,11% 4%,11% 0,89% 0,89% 4%,95% 4%,95% 8%,100% 8%,100% 92%,95% 92%,95% 96%,89% 96%,89% 100%,11% 100%,11% 96%,5% 96%,5% 92%,0 92%)}
+.arcofoto{padding:5px;background:#655338}
+.arcofoto::before{content:"";position:absolute;inset:1.5px;background:linear-gradient(137deg,#996d37,#fff1cd 38%,#997043 71%,#f2d9a7)}
+.arcofoto>img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;position:relative;object-position:center 21%}
+.galleria h3{font:600 clamp(18px,4.95vw,23px)/1.04 var(--voce);color:var(--vino);margin-top:6px}
+.js .galleria :is(.ruolo,.stile,.storia){display:none}
+.galleria .azione button{position:absolute;inset:0;z-index:1;width:100%}
+.galleria li:hover .arcofoto{filter:brightness(1.07)}
+.galleria .attesa .arcofoto>img,.galleria .riservato .arcofoto>img{filter:saturate(.6)}
+.nastro{position:absolute;left:3%;width:94%;bottom:9%;padding:5px 11px;background:linear-gradient(#822a2e,#5a131a);color:var(--crema);border-block:1px solid var(--ottone-chiaro);font:italic 500 clamp(15px,4.2vw,20px)/1.03 var(--voce);clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%);overflow-wrap:anywhere}
+.attesa .nastro,.riservato .nastro{background:#453e34}
+.mio .nastro,.scelta .nastro{background:#123d3a}
+.med{position:absolute;top:10%;right:5%;width:34%;aspect-ratio:1;padding:3px;background:linear-gradient(#ffebbb,#947041);border-radius:50%;box-shadow:0 4px 12px #0006}
+.med img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+dialog{width:min(94vw,420px);max-width:94vw;max-height:92svh;padding:28px 20px 21px;border:2px solid #c09e6a;background:var(--carta);color:var(--inchiostro);text-align:center;box-shadow:0 25px 88px #0f110b99,inset 0 0 0 5px #f7e9ce,inset 0 0 0 6px #b6996e;overflow-y:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#061d1be0;backdrop-filter:blur(4px)}
+html:has(dialog[open]){overflow:hidden}
+.cerchio{width:44px;height:44px;display:grid;place-items:center;border:1px solid #967441;border-radius:50%;color:var(--vino)}
+.via{position:absolute;right:9px;top:9px;font:400 30px/1 var(--titoli);border:none;z-index:1}
+.sfoglia{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:12px}
+.sfoglia .arcofoto{width:min(56%,25svh)}
+.prima svg{transform:rotate(180deg)}
+#posizione{margin-bottom:6px}
+#mestiere{margin-top:4px}
+#storia{max-width:28em;margin:12px auto 0;font:500 19px/1.36 var(--voce);text-wrap:pretty}
+#abito::before{content:"Come vestirti";display:block;margin-bottom:6px;color:var(--vino);text-transform:uppercase;letter-spacing:.18em;font:normal 500 12px/1.4 var(--ui)}
+#abito{border-top:1px solid #bc996a;margin:15px auto 18px;padding:13px 0 0;font:italic 500 21px/1.24 var(--voce)}
+#azione-ruolo{color:var(--vino)}
+.meta-a{clip-path:polygon(0 0,54% 0,45% 20%,56% 40%,44% 58%,55% 78%,47% 100%,0 100%)}
+.meta-b{clip-path:polygon(54% 0,100% 0,100% 100%,47% 100%,55% 78%,44% 58%,56% 40%,45% 20%)}
+@keyframes via{to{opacity:0}}
+.aperta .b-sigillo{animation:none}
+.aperta .meta-a{animation:crepa-a .5s .1s cubic-bezier(.4,0,.8,.6) forwards}
+.aperta .meta-b{animation:crepa-b .5s .1s cubic-bezier(.4,0,.8,.6) forwards}
+@keyframes crepa-a{to{transform:translate(-10px,13px) rotate(-26deg);opacity:0}}
+@keyframes crepa-b{to{transform:translate(12px,15px) rotate(28deg);opacity:0}}
+.aperta .b-lembo{animation:lembo .6s .46s ease-in-out forwards}
+@keyframes lembo{0%{transform:rotateX(0);z-index:4}50%{z-index:4}51%{z-index:1}100%{transform:rotateX(180deg);z-index:1}}
+.aperta .b-lembo .esterno{animation:spegne .6s .46s steps(1) forwards}
+@keyframes spegne{50%,100%{opacity:0}}
+.aperta .b-lembo .interno{animation:accende .6s .46s steps(1) forwards}
+@keyframes accende{50%,100%{opacity:1}}
+.aperta .b-carta{animation:spunta .45s 1s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes spunta{to{transform:translateY(-38px)}}
+.cartoncino .voce{margin-top:6px;color:var(--seppia)}
+.cartoncino .ruolo{margin-top:4px;font-size:15.5px;line-height:1.4;color:var(--seppia)}
+.cartoncino form{display:flex;flex-direction:column}
+.campo{display:flex;flex-direction:column;margin-top:20px;text-align:left}
+.campo label{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--ceralacca)}
+.campo input{width:100%;height:48px;margin:2px 0 0;padding:0;border:0;border-bottom:1px solid var(--ottone-scuro);border-radius:0;background:none;color:var(--inchiostro);font:500 25px/1.2 var(--voce);-webkit-appearance:none;appearance:none}
+.campo input:focus{outline:none;border-bottom-color:var(--ceralacca);box-shadow:0 1px 0 var(--ceralacca)}
+.campo.pin input{font:400 28px/1.2 var(--titoli);letter-spacing:.42em}
+.aiuto{margin-top:8px;font-size:14.5px;line-height:1.45;color:var(--seppia);text-align:left}
+.aiuto.centro{margin-top:16px;text-align:center}
+.spunta{position:relative;display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;margin-top:24px;text-align:left;font-size:16px;line-height:1.4;color:var(--inchiostro);cursor:pointer}
+.spunta input{position:absolute;left:0;top:0;width:30px;height:30px;margin:0;opacity:0;cursor:pointer}
+.spunta .q{display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--ottone-scuro);border-radius:7px;background:rgba(255,255,255,.45)}
+.spunta .q svg{width:18px;height:18px;opacity:0}
+.spunta input:checked+.q{border-color:var(--ceralacca);background:var(--ceralacca)}
+.spunta input:checked+.q svg{opacity:1}
+.spunta input:focus-visible+.q{outline:2px solid var(--ceralacca);outline-offset:2px}
+.errore{margin-top:18px;padding:10px 14px;border-left:3px solid var(--ceralacca);background:rgba(143,43,51,.09);text-align:left;font-size:15.5px;line-height:1.4;color:#6b1c23}
+.cartoncino .btn{margin-top:24px}
+.btn.scuro{background:linear-gradient(180deg,#1b4a44,#0d2826);color:var(--crema);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 14px 22px -14px rgba(0,0,0,.7)}
+.cartoncino .link{align-self:center;margin-top:8px;color:#6b1c23}
+.cartoncino .tasto{align-self:center;cursor:pointer}
+
+.scelto{display:grid;grid-template-columns:60px 1fr;gap:14px;align-items:center;margin-top:20px;padding:10px 14px 10px 10px;border:1px solid rgba(141,114,64,.55);border-radius:10px;background:rgba(255,255,255,.35);text-align:left}
+.scelto .arcofoto{padding:3px}
+.scelto .k{display:block}
+.scelto b{display:block;margin-top:2px;font:400 22px/1.15 var(--titoli)}
+.scelto span.r{display:block;font-size:14.5px;line-height:1.35;color:var(--seppia)}
+.eroe{position:relative;align-self:center;width:min(210px,64%);margin-top:16px}
+.eroe .med{right:-18px;top:auto;bottom:12px;width:86px;height:86px}
+.sezione{display:flex;flex-direction:column;align-items:center;margin-top:22px;padding-top:20px;border-top:1px solid rgba(141,114,64,.4)}
+.sezione .dato{margin-top:8px;font:400 23px/1.2 var(--titoli);text-wrap:balance}
+.sezione .stile{margin-top:8px;font:italic 500 20.5px/1.35 var(--voce)}
+.sezione .storia{max-width:24em;margin-top:8px;font:500 19px/1.38 var(--voce);text-wrap:pretty}
+.sezione .nota{max-width:21em;margin-top:8px;font-size:15.5px;line-height:1.45;color:var(--seppia)}
+.sezione .tasto{margin-top:14px}
+.fotina{width:136px;height:136px;margin-top:14px;padding:4px;border-radius:50%;background:linear-gradient(160deg,#f0dca6,#8d7240 70%);box-shadow:0 14px 22px -14px rgba(0,0,0,.7)}
+.fotina img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.cambio{display:flex;flex-direction:column;margin-top:20px;padding:6px 16px 14px;border:1px solid var(--ceralacca);border-radius:10px;background:rgba(143,43,51,.05)}
+.cambio .scelto{margin-top:12px}
+.cambio>p{margin-top:14px;font-size:16px;line-height:1.45}
+.cambio .btn{margin-top:16px}
+.fila{display:flex;flex-wrap:wrap;justify-content:center;gap:0 4px;margin-top:20px;padding-top:12px;border-top:1px solid rgba(141,114,64,.4)}
+.fila .link{margin-top:0}
+.cartoncino{display:flex;flex-direction:column;text-align:center;max-width:468px;margin:auto}
+.cartoncino .linea{margin-top:0}
+.cartoncino input{scroll-margin-top:80px}
+.pin{position:relative}
+.pin input{padding-right:86px}
+.cartoncino .pin .link{margin:0;position:absolute;top:21px;right:0;font-size:15px}
+.cartoncino .nome{margin-top:13px}
+.cartoncino .campo{margin-top:15px}
+.cartoncino .spunta{margin-top:17px}
+.cartoncino .errore{scroll-margin:80px}
+.cartoncino .indicazioni{width:100%}
+.cartoncino .indicazioni .tasto{margin-top:10px}
+.cartoncino .scelto{margin-top:14px}
+.cartoncino .scelto+.link{margin-top:0}
+.cartoncino .errore:empty{display:none}
+.cartoncino .sezione:has(input:focus-visible) label{outline:2px solid var(--vino)}
+.cartoncino p,.cartoncino .nastro,.scelto b{overflow-wrap:anywhere}
+.cartoncino .eroe{width:min(190px,52%)}
+.raggi{height:94%;width:172%;top:3%;z-index:0}
+@media(min-width:700px){main{padding-block:14px}.dentro{padding-top:59px}.lettera p{line-height:1.28}.titolo .sopra{letter-spacing:.28em}}
+@media(max-width:360px){.rientro{font-size:18px}.filtri button{font-size:15px}.indicazioni .tasto{font-size:14px;padding-inline:9px}.pannello{padding-inline:13px}.timbro{width:46px}.lettera p{font-size:19px}.lettera .firma{font-size:29px}.lettera .congedo{font-size:17px}.biglietto p{font-size:23px}.invita{width:98%}.dove{font-size:20px}.quando{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#lettera{display:flow-root}
+.js #lettera:not(.attiva){display:none}
+.cammeo img{transform:scale(1.44);transform-origin:50% 34%}
+.testata{margin-top:5px}
+#lettera .lettera p:not(.firma,.congedo,.luogo,.casa){font-size:clamp(19px,5.25vw,24px);line-height:1.19}
+.lettera .linea{margin-block:10px}
+.lettera .congedo{margin-top:8px}
+.lettera .firma{margin-top:-3px}
+#lettera .avanti{margin-top:17px}
+.galleria .arcofoto>.taglio{position:relative;display:block;overflow:hidden;clip-path:inherit}
+.taglio img{width:100%;aspect-ratio:4/5;object-fit:cover;transform:scale(1.12);transform-origin:50% 18%}
+li[data-pg=bruni] .taglio img,li[data-pg=corsini] .taglio img{transform:scale(1.34);transform-origin:50% 26%}
+.galleria :is(.attesa,.riservato) img{filter:saturate(.6)}
+@media(min-width:700px) and (max-height:989px){.scena{min-height:calc(100svh - 28px)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+ <defs>
+  <linearGradient id="rilievo" x2=".4" y2="1"><stop stop-color="#f89774"/><stop offset=".2" stop-color="#b23833"/><stop offset=".45" stop-color="#78131e"/><stop offset=".74" stop-color="#a62527"/><stop offset="1" stop-color="#4c0c14"/></linearGradient>
+  <radialGradient id="cera" cx="47%" cy="59%" r="54%"><stop stop-color="#a02a2e"/><stop offset=".59" stop-color="#831220"/><stop offset=".69" stop-color="#4c0610"/><stop offset=".75" stop-color="#ad2729"/><stop offset=".85" stop-color="#d3483a"/><stop offset="1" stop-color="#6e1119"/></radialGradient>
+  <symbol id="freccia" viewBox="0 0 24 18"><path d="M1 9h21M15 2l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="s-sigillo" viewBox="0 0 48 48">
+   <path d="M24 2C29 1 32 4 35 5S43 11 43 14Q47 21 45 26C46 29 43 37 39 38C36 43 30 44 26 45C21 47 17 44 13 43C6 41 6 36 4 32C2 30 1 22 3 19C3 13 8 8 11 7C15 3 18 2 24 2Z" fill="url(#cera)" stroke="url(#rilievo)" stroke-width="2"/>
+   <circle cx="24" cy="24" r="16" stroke="#f59a69" stroke-width=".58" fill="none"/><circle cx="24" cy="24" r="14" stroke="#ed9966" stroke-dasharray=".65 1.35" stroke-width="1" fill="none"/>
+   <text x="24" y="31.6" text-anchor="middle" font-family="Forum, Georgia, serif" font-size="21" fill="#4a0b0f">A</text>
+   <text x="24" y="31" text-anchor="middle" font-family="Forum, Georgia, serif" font-size="21" fill="#f3bd82">A</text>
+   <path d="M21 33h6l-3 1Z" fill="#e79a67"/>
+  </symbol>
+<linearGradient id="metallo" x1="0" x2="1" y1=".2" y2=".5"><stop stop-color="#9f7243"/><stop offset=".35" stop-color="#f8e5be"/><stop offset=".53" stop-color="#bb925e"/><stop offset=".78" stop-color="#f7e4c0"/><stop offset="1" stop-color="#a37749"/></linearGradient>
+<linearGradient id="smalto"><stop stop-color="#391716"/><stop offset=".48" stop-color="#ac6250"/><stop offset=".79" stop-color="#862e2a"/><stop offset="1" stop-color="#531e1d"/></linearGradient>
+<symbol id="ventaglio" viewBox="0 0 106 60">
+ <g stroke="url(#metallo)" stroke-width="1.7" fill="#112d2b">
+ <path d="M53 58 2 22l102 0Z"/>
+ <path d="M53 58 12 16l82 0Z" fill="url(#metallo)"/>
+ <path d="M53 58 23 10l60 0Z"/>
+ <path d="M53 58 31 8l17 3 5 47 5-47 17-3-22 50Z" fill="currentColor"/>
+ <path d="M53 58 41 2h24Z" fill="url(#smalto)"/>
+ </g>
+</symbol>
+<symbol id="angolo" viewBox="0 0 70 70">
+ <g stroke="url(#metallo)" stroke-width="1.8" fill="none">
+ <path d="M69 2H2v67M0 64h12V52h12V40h16V24h12V12h12V0"/>
+ <path d="M2 57 16 2h13L2 54 44 2h13L2 43M2 30 55 2M2 15 57 2"/>
+ </g>
+</symbol>
+ </defs>
+</svg>
+<main>
+<div class="scena">
+<div class="bordo" aria-hidden="true"><svg class="spigolo "><use href="#angolo"/></svg><svg class="spigolo dx"><use href="#angolo"/></svg><svg class="spigolo giu"><use href="#angolo"/></svg><svg class="spigolo dx giu"><use href="#angolo"/></svg><svg class="fan "><use href="#ventaglio"/></svg><svg class="fan base"><use href="#ventaglio"/></svg></div>
+ <div class="titolo">
+  <p class="sopra">Cena con delitto</p>
+  <div class="linea" aria-hidden="true"><i></i></div><h1 class="marchio"><span class="nascosto">La Busta Nera</span></h1>
+  <p class="voce">Gran Ballo d’Inverno · 1926</p>
+ </div>
+ <div class="cima">
+  <div class="veduta" aria-hidden="true"></div>
+  <div class="busta-posto">
+   <button class="busta" type="button" data-apri aria-label="Spezza il sigillo e apri l’invito">
+    <span class="ombra"></span><span class="b-dentro"></span><span class="b-carta">VILLA ARDENGHI</span>
+    <svg class="b-fronte" viewBox="0 0 204 132" fill="none" aria-hidden="true">
+     <defs>
+      <linearGradient id="lato" x2=".8" y2="1"><stop stop-color="#363634"/><stop offset=".45" stop-color="#181919"/><stop offset="1" stop-color="#080809"/></linearGradient>
+      <linearGradient id="lembo" x2=".15" y2="1"><stop stop-color="#303132"/><stop offset=".58" stop-color="#181919"/><stop offset="1" stop-color="#080809"/></linearGradient>
+      <linearGradient id="oro" x1="0" x2="1" y2=".65"><stop stop-color="#aa7d3e"/><stop offset=".42" stop-color="#f8dfa2"/><stop offset=".7" stop-color="#a57e48"/><stop offset="1" stop-color="#edc575"/></linearGradient>
+     </defs>
+     <path d="M.5 .5 102 78 203.5 .5V131.5H.5Z" fill="url(#lato)" stroke="url(#oro)"/>
+     <path d="M1 131 103 41 203 131Z" fill="url(#lembo)" stroke="#4c4031" stroke-width=".6"/>
+    </svg>
+    <span class="b-lembo">
+     <svg class="esterno" aria-hidden="true" viewBox="0 0 204 78" preserveAspectRatio="none" fill="none">
+      <path d="M.5 .5H203.5L107 75Q102 79 97 75Z" fill="url(#lembo)" stroke="url(#oro)"/>
+      <path d="M11 4H193L102 72Z" stroke="url(#oro)" stroke-width=".55"/>
+      <path id="filetto" d="M20 6h20C19 7 47 24 48 18c1-5-7-5-5-1m-23-11 38 29" stroke="#bd9b5b" stroke-width=".65"/>
+      <use href="#filetto" transform="translate(204 0) scale(-1 1)"/>
+     </svg>
+     <svg class="interno" aria-hidden="true" viewBox="0 0 204 78" preserveAspectRatio="none" fill="none"><path d="M.5 .5H203.5L102 77.5Z" fill="#e9dfc6" stroke="#8d7240"/><path d="M14 6H190L102 70Z" stroke="#8d7240" stroke-opacity=".4"/></svg>
+    </span>
+    <span class="b-sigillo"><svg class="meta-a" aria-hidden="true"><use href="#s-sigillo"/></svg><svg class="meta-b" aria-hidden="true"><use href="#s-sigillo"/></svg></span>
+   </button>
+  </div>
+ </div>
+ <div class="velina">
+  <div class="data">
+   <p class="dove">Venerdì 18 dicembre 2026</p>
+   <p class="quando">[luogo della cena] · Ore 19:30</p>
+  </div>
+  <div class="invita">
+   <button class="btn" type="button" data-apri>Apri l’invito <svg class="freccia" aria-hidden="true"><use href="#freccia"/></svg></button>
+   <button type="button" class="link rientro" id="rientro" data-apri="rsvp">Ho già prenotato</button>
+  </div>
+ </div>
+</div>
+
+<div class="dentro" id="dentro">
+ <div class="bordo" aria-hidden="true"><svg class="spigolo "><use href="#angolo"/></svg><svg class="spigolo dx"><use href="#angolo"/></svg><svg class="spigolo giu"><use href="#angolo"/></svg><svg class="spigolo dx giu"><use href="#angolo"/></svg><svg class="fan "><use href="#ventaglio"/></svg><svg class="fan base"><use href="#ventaglio"/></svg></div>
+ <header class="testata">
+  <h1 class="marchio"><span class="nascosto">La Busta Nera</span></h1>
+ </header>
+ <nav id="sale" aria-label="Invito">
+  <button data-sezione="lettera" aria-current="page">Lettera</button>
+  <button data-sezione="serata">Serata</button>
+  <button data-sezione="ruoli">Personaggi</button>
+  <button data-sezione="rsvp" id="nav-rsvp">R.S.V.P.</button>
+ </nav>
+ <div class="colonna pannello attiva" id="lettera" tabindex="-1">
+  <article class="lettera carta" aria-label="La lettera del Conte">
+   <div class="cammeo"><img src="/img/conte.webp" alt="Il Conte Ottavio Ardenghi" width="360" height="480"></div>
+   <p class="casa">Villa Ardenghi</p>
+   <p class="luogo">San Miniato, 18 dicembre 1926</p>
+   <div class="linea" aria-hidden="true"><i></i></div><p class="saluto">Caro ospite,</p>
+   <p>ho il piacere di invitarla al mio Gran Ballo d’Inverno. Per l’ospedale di San Miniato metterò all’asta alcune buste del mio archivio.</p>
+   <p>Ogni busta custodisce una verità che qualcuno, in questa sala, preferirebbe lasciare al buio.</p>
+   <p>Chi non verrà vedrà la sua busta aperta per prima.</p>
+   <p class="congedo">Con affetto immutato,</p>
+   <p class="firma" id="firma"><span>Ottavio Ardenghi</span></p>
+   <svg class="timbro" aria-hidden="true"><use href="#s-sigillo"/></svg>
+  </article>
+  <aside class="biglietto carta" aria-label="Un biglietto del Conte"><p>La Busta Nera<br>parla di te. &nbsp;O.</p></aside>
+  <button type="button" class="btn avanti" data-sezione="serata">Scopri la serata <svg class="freccia" aria-hidden="true"><use href="#freccia"/></svg></button>
+ </div>
+ <div id="serata" class="colonna pannello" tabindex="-1">
+  <section class="programma carta" aria-labelledby="t-serata">
+   <div class="linea" aria-hidden="true"><i></i></div>
+   <p class="k" id="conto" hidden></p>
+   <h2 id="t-serata">Venerdì 18 dicembre 2026</h2>
+   <p class="ospite">Aperitivo alle 19:30</p>
+   <p class="indirizzo">[indirizzo della cena]</p>
+   <div class="indicazioni"><a class="tasto" href="/busta-nera.ics">Calendario</a><a class="tasto" href="https://www.google.com/maps/search/?api=1&amp;query=Villa+Ardenghi" target="_blank" rel="noopener">Apri la mappa</a></div>
+   <dl class="menu">
+    <div><dt>La cena</dt><dd>Una pizza tra amici e circa 90 minuti di gioco, dal tuo telefono.</dd></div>
+    <div><dt>Come vestirti</dt><dd>Elegante, anni ’20. Trovi un’idea per l’abito nel ritratto di ogni personaggio.</dd></div>
+    <div><dt>Da portare</dt><dd>Telefono carico e 10 € per il montepremi. Vince chi finisce con più lire.</dd></div>
+   </dl>
+  </section>
+  <button type="button" class="btn avanti" data-a="vai">Scegli il personaggio <svg class="freccia" aria-hidden="true"><use href="#freccia"/></svg></button>
+  <section class="blocco" aria-labelledby="t-cosa">
+   <h2 id="t-cosa">Il gioco in tre atti</h2>
+   <ol class="atti">
+    <li><span class="n">I</span><div><h3>Il segreto</h3><p>Per una sera sei un ospite del Conte. In una delle sue buste c’è qualcosa che ti riguarda.</p></div></li>
+    <li><span class="n">II</span><div><h3>L’asta</h3><p>Il Conte mette in vendita i segreti dei presenti. Quanto pagherai per difendere il tuo?</p></div></li>
+    <li><span class="n">III</span><div><h3>L’ultimo brindisi</h3><p>Rimane una sola busta sul tavolo. È nera. E il Conte ha in serbo un’ultima sorpresa.</p></div></li>
+   </ol>
+  </section>
+ </div>
+ <section class="blocco invitati pannello" id="ruoli" aria-labelledby="t-invitati" tabindex="-1">
+  <p class="sopra">Villa Ardenghi · 1926</p>
+  <h2 id="t-invitati">Chi sarai al ballo?</h2>
+  <p class="intro" id="g-intro">Apri un ritratto per scoprire come vestirti.</p>
+  <div class="filtri">
+   <div class="segmento" role="group" aria-label="Filtra personaggi">
+    <button data-a="tutti" aria-pressed="true">Tutti</button>
+    <button data-a="liberi" aria-pressed="false">Liberi <span id="quanti"></span></button>
+   </div>
+   <button class="link" data-a="dopo" id="dopo">Scelgo dopo</button>
+  </div>
+  <ul class="galleria" id="galleria" aria-label="Personaggi">
+    <li data-pg="lapo" data-eta="27"><div class="arcofoto"><span class="taglio"><img src="/img/lapo.webp" alt="" width="360" height="480" loading="lazy" decoding="async"></span></div><h3>Lapo Ardenghi</h3><p class="ruolo">Nipote ed erede del Conte</p><p class="stile">Elegante ma spaccone: papillon bianco, spilla marinaresca, bicchiere sempre pieno.</p><p class="storia">Unico nipote del Conte e, sulla carta, futuro padrone di Villa Ardenghi. Racconta volentieri le sue imprese da ufficiale di Marina e vive dell’assegno che gli passa col contagocce l’odiato Avv. Moretti.</p><p class="azione"><button type="button" data-a="ritratto" data-pg="lapo" aria-label="Apri il ritratto di Lapo Ardenghi"></button></p></li>
+    <li data-pg="lulu" data-eta="28"><div class="arcofoto"><span class="taglio"><img src="/img/lulu.webp" alt="" width="360" height="480" loading="lazy" decoding="async"></span></div><h3>Lulù Delacroix</h3><p class="ruolo">Cantante jazz parigina</p><p class="stile">Diva anni ’20: caschetto mosso, rossetto scuro, paillettes, risata brillante.</p><p class="storia">Arrivata sei mesi fa nei caffè di Firenze con le valigie piene di etichette di Montmartre, canta jazz con un accento parigino irresistibile. Ha già stregato Lapo e il Cap. Rinaldi.</p><p class="azione"><button type="button" data-a="ritratto" data-pg="lulu" aria-label="Apri il ritratto di Lulù Delacroix"></button></p></li>
+    <li data-pg="bruni" data-eta="48"><div class="arcofoto"><span class="taglio"><img src="/img/bruni.webp" alt="" width="360" height="480" loading="lazy" decoding="async"></span></div><h3>Dott. Ettore Bruni</h3><p class="ruolo">Medico di famiglia degli Ardenghi</p><p class="stile">Gentiluomo posato ma stanco: occhiali sottili, orologio da taschino, aria da medico di provincia.</p><p class="storia">Da dieci anni è l’uomo più rispettabile di San Miniato: cura il cuore del Conte, calma i nervi di Donna Beatrice e visita gratis i cani di Beppe. La sua vecchia borsa medica non lo lascia mai.</p><p class="azione"><button type="button" data-a="ritratto" data-pg="bruni" aria-label="Apri il ritratto di Dott. Ettore Bruni"></button></p></li>
+    <li data-pg="corsini" data-eta="31"><div class="arcofoto"><span class="taglio"><img src="/img/corsini.webp" alt="" width="360" height="480" loading="lazy" decoding="async"></span></div><h3>Matilde Corsini</h3><p class="ruolo">Giornalista de «La Nazione»</p><p class="stile">Elegante e graffiante: abito chic, perle, taccuino sempre pronto, sguardo curioso.</p><p class="storia">Cronista ambiziosa de «La Nazione», annota sul taccuino ogni pettegolezzo di San Miniato. Ha il fiuto per le storie che non tornano.</p><p class="azione"><button type="button" data-a="ritratto" data-pg="corsini" aria-label="Apri il ritratto di Matilde Corsini"></button></p></li>
+    <li data-pg="moretti" data-eta="42"><div class="arcofoto"><span class="taglio"><img src="/img/moretti.webp" alt="" width="360" height="480" loading="lazy" decoding="async"></span></div><h3>Avv. Giacomo Moretti</h3><p class="ruolo">Amministratore dei beni del Conte</p><p class="stile">Impeccabile, freddo e severo: abito scuro perfetto, cravatta austera, aria da notaio.</p><p class="storia">Giurista severo laureato a Bologna, da cinque anni tiene i conti di Villa Ardenghi. È inflessibile con tutti: stringe l’assegno di Lapo, contesta ogni ricevuta a Beppe e si scontra con l’Ing. Valli sulla fabbrica.</p><p class="azione"><button type="button" data-a="ritratto" data-pg="moretti" aria-label="Apri il ritratto di Avv. Giacomo Moretti"></button></p></li>
+    <li data-pg="beatrice" data-eta="34"><div class="arcofoto"><span class="taglio"><img src="/img/beatrice.webp" alt="" width="360" height="480" loading="lazy" decoding="async"></span></div><h3>Donna Beatrice Ardenghi</h3><p class="ruolo">Sorella del Conte</p><p class="stile">Aristocratica magnetica: velluto scuro, collana verde ben visibile, portamento fiero.</p><p class="storia">Sorella del Conte, l’unica che tiene testa al suo sarcasmo, anche se l’eredità paterna è andata quasi tutta a lui. Legatissima al marito Corrado, protegge il nipote Lapo e non esce mai senza gli smeraldi di famiglia.</p><p class="azione"><button type="button" data-a="ritratto" data-pg="beatrice" aria-label="Apri il ritratto di Donna Beatrice Ardenghi"></button></p></li>
+    <li data-pg="corrado" data-eta="36"><div class="arcofoto"><span class="taglio"><img src="/img/corrado.webp" alt="" width="360" height="480" loading="lazy" decoding="async"></span></div><h3>Ing. Corrado Valli</h3><p class="ruolo">Marito di Beatrice, direttore della fabbrica</p><p class="stile">Uomo moderno degli anni ’20: abito scuro ben tagliato, aria concreta, mente analitica.</p><p class="storia">Laureato al Politecnico di Milano, dirige la fabbrica meccanica degli Ardenghi e sopporta a fatica i no del cognato Ottavio e dell’Avv. Moretti. Marito devoto di Beatrice, uomo di numeri e di macchine.</p><p class="azione"><button type="button" data-a="ritratto" data-pg="corrado" aria-label="Apri il ritratto di Ing. Corrado Valli"></button></p></li>
+    <li data-pg="bellini" data-eta="45"><div class="arcofoto"><span class="taglio"><img src="/img/bellini.webp" alt="" width="360" height="480" loading="lazy" decoding="async"></span></div><h3>Ludovico Bellini</h3><p class="ruolo">Mercante d’arte fiorentino</p><p class="stile">Esteta eccentrico: velluto, fazzoletto di seta al collo, monocolo o lente, modi teatrali.</p><p class="storia">Ha una galleria nel cuore di Firenze e consiglia quadri al Conte, a Donna Beatrice e alla Marchesa. Esteta raffinato, con un occhio da esperto che non perdona.</p><p class="azione"><button type="button" data-a="ritratto" data-pg="bellini" aria-label="Apri il ritratto di Ludovico Bellini"></button></p></li>
+    <li data-pg="rinaldi" data-eta="35"><div class="arcofoto"><span class="taglio"><img src="/img/rinaldi.webp" alt="" width="360" height="480" loading="lazy" decoding="async"></span></div><h3>Cap. Leone Rinaldi</h3><p class="ruolo">Aviatore ed eroe di guerra</p><p class="stile">Teatrale e galante: giacca taglio militare blu navy, medaglia lucida, baffi curati.</p><p class="storia">Baffi fieri e medaglia sul petto, incanta i salotti con i racconti dei suoi duelli aerei nella Grande Guerra. Corteggia Lulù, e Lapo lo ascolta come un fratello maggiore.</p><p class="azione"><button type="button" data-a="ritratto" data-pg="rinaldi" aria-label="Apri il ritratto di Cap. Leone Rinaldi"></button></p></li>
+    <li data-pg="ferraro" data-eta="56"><div class="arcofoto"><span class="taglio"><img src="/img/ferraro.webp" alt="" width="360" height="480" loading="lazy" decoding="async"></span></div><h3>Assunta Ferraro</h3><p class="ruolo">Governante storica della villa</p><p class="stile">Severa e impeccabile: abito nero con dettaglio bianco, postura dritta, occhi ovunque.</p><p class="storia">Da trent’anni governa Villa Ardenghi e ne conosce ogni corridoio. Ama Donna Beatrice come una figlia e non sopporta l’arroganza del Conte e dell’Avv. Moretti.</p><p class="azione"><button type="button" data-a="ritratto" data-pg="ferraro" aria-label="Apri il ritratto di Assunta Ferraro"></button></p></li>
+    <li data-pg="beppe" data-eta="52"><div class="arcofoto"><span class="taglio"><img src="/img/beppe.webp" alt="" width="360" height="480" loading="lazy" decoding="async"></span></div><h3>Beppe «il Trifolao»</h3><p class="ruolo">Cercatore di tartufi</p><p class="stile">Rustico vestito a festa: tweed marrone, coppola o bretelle, parlata colorita e furba.</p><p class="storia">Da vent’anni porta i tartufi nelle cucine della villa e della Marchesa. Deve un favore al Dott. Bruni, che gli ha salvato il cane, e litiga con Assunta in cucina e con Moretti sui conti.</p><p class="azione"><button type="button" data-a="ritratto" data-pg="beppe" aria-label="Apri il ritratto di Beppe «il Trifolao»"></button></p></li>
+    <li data-pg="marchesa" data-eta="46"><div class="arcofoto"><span class="taglio"><img src="/img/marchesa.webp" alt="" width="360" height="480" loading="lazy" decoding="async"></span></div><h3>Marchesa Margherita Della Torre</h3><p class="ruolo">Vicina di tenuta</p><p class="stile">Gran dama di provincia: raso argento, stola sulle spalle, perle, ironia tagliente.</p><p class="storia">Vedova brillante e regina del galateo di San Miniato, frequenta la villa da vent’anni ma non ha mai perdonato agli Ardenghi una vecchia lite sui confini. Punzecchia Donna Beatrice e compra quadri da Bellini.</p><p class="azione"><button type="button" data-a="ritratto" data-pg="marchesa" aria-label="Apri il ritratto di Marchesa Margherita Della Torre"></button></p></li>
+  </ul>
+  <button type="button" class="btn avanti" data-a="vaiRsvp" id="fondo">Vai alla prenotazione</button>
+ </section>
+ <div class="colonna pannello" id="rsvp" tabindex="-1">
+  <section class="cartoncino carta" id="cartoncino" aria-labelledby="t-rsvp"><h2 id="t-rsvp">R.S.V.P.</h2><p class="voce">Attiva JavaScript per prenotare il tuo posto.</p></section>
+ </div>
+ <footer class="piede">
+  <svg class="ricciolo" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.1"><use href="#s-ricciolo"/></svg>
+  <p>18 dicembre 2026 · [luogo della cena] · 19:30</p>
+  <button class="link" type="button" data-chiudi>Richiudi la busta</button>
+ </footer>
+</div>
+</main>
+<dialog id="scheda" aria-labelledby="nome-ruolo">
+ <button class="cerchio via" data-a="chiudi" aria-label="Chiudi ritratto" autofocus>×</button>
+ <div class="sfoglia">
+  <button type="button" class="cerchio prima" data-a="prima" aria-label="Ritratto precedente"><svg class="freccia" aria-hidden="true"><use href="#freccia"/></svg></button>
+  <div class="arcofoto"><img id="foto-ruolo" alt=""></div>
+  <button type="button" class="cerchio" data-a="succ" aria-label="Ritratto successivo"><svg class="freccia" aria-hidden="true"><use href="#freccia"/></svg></button>
+ </div>
+ <div aria-live="polite">
+  <p class="sopra" id="posizione"></p>
+  <h2 id="nome-ruolo"></h2>
+  <p id="mestiere"></p>
+  <p id="storia"></p>
+  <p id="abito"></p>
+  <div id="azione-ruolo"></div>
+ </div>
+</dialog>
+<script>
+(function(){
+'use strict';
+/* ===== Attrezzi comuni alla pagina degli ospiti e alla regia ===== */
+var root=document.documentElement,D=document;
+var fermo=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function api(percorso,dati){
+  /* adapter anteprima */
+  var o={method:dati===undefined?'GET':'POST',headers:{},cache:'no-store'};
+  if(token)o.headers.Authorization='Bearer '+token;
+  if(dati!==undefined){o.headers['Content-Type']='application/json';o.body=JSON.stringify(dati);}
+  if(window.AbortSignal && AbortSignal.timeout)o.signal=AbortSignal.timeout(18000);
+  return fetch('/api/'+percorso,o).then(function(r){
+    return r.text().then(function(t){
+      var j=null;try{j=JSON.parse(t);}catch(e){}
+      if(!j||typeof j!=='object')throw new Error('risposta');
+      j.status=r.status;return j;
+    });
+  });
+}
+/* ---------- Foto: rimpicciolita sul telefono prima di partire ---------- */
+function leggiFoto(file,lato){
+  return new Promise(function(ok,no){
+    var u=URL.createObjectURL(file),im=new Image();
+    im.onerror=function(){URL.revokeObjectURL(u);no();};
+    im.onload=function(){
+      try{
+        var q=.84,max=lato||720,out='';
+        for(var giro=0;giro<4;giro++){
+          var k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=D.createElement('canvas');
+          c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));
+          c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+          out=c.toDataURL('image/jpeg',q);
+          if(out.length<360000)break;
+          max=Math.round(max*.8);q-=.08;
+        }
+        URL.revokeObjectURL(u);
+        if(out.indexOf('data:image/jpeg;base64,')!==0||out.length>=400000)no();else ok(out);
+      }catch(e){URL.revokeObjectURL(u);no();}
+    };
+    im.src=u;
+  });
+}
+
+/* ===== Prenotazione: nome e PIN, scelta del personaggio, ritratto =====
+   Il server dice chi è libero e chi è preso. Qui si disegna soltanto. */
+var cart=D.getElementById('cartoncino'),gal=D.getElementById('galleria'),intro=D.getElementById('g-intro');
+var sezInv=D.querySelector('.invitati'),sezRsvp=D.getElementById('rsvp');
+var PG={},ORDINE=[];
+[].forEach.call(gal.querySelectorAll('li[data-pg]'),function(li){
+  var id=li.getAttribute('data-pg');ORDINE.push(id);
+  PG[id]={li:li,nome:li.querySelector('h3').textContent,ruolo:li.querySelector('.ruolo').textContent,stile:li.querySelector('.stile').textContent,storia:li.querySelector('.storia').textContent,eta:li.dataset.eta,img:li.querySelector('img').getAttribute('src')};
+});
+
+var Q=null,giu=false,vista='auto',scelta=null,errore='',occupato=false,chiedi='',caricaFoto=false;
+var bozza={nome:'',cognome:'',pin:'',quota:false};
+var FOTO={},miaFoto='',miaFotoK='',vistaK=null;
+var CH_T='busta-nera-token',token=null;
+try{token=localStorage.getItem(CH_T)||null;}catch(e){}
+function tieni(t){token=t||null;try{if(token)localStorage.setItem(CH_T,token);else localStorage.removeItem(CH_T);}catch(e){}}
+function pg(id){return Q?Q.personaggi.filter(function(p){return p.id===id;})[0]:null;}
+
+function fotoDi(id,v){
+  var k=id+':'+v,p;
+  if(FOTO[k])return FOTO[k];
+  /* ritratto anteprima */
+  p=fetch('/api/foto?p='+id+'&v='+v,{headers:{Authorization:'Bearer '+token}}).then(function(r){return r.ok?r.blob():null;}).then(function(b){return b?URL.createObjectURL(b):'';});
+  FOTO[k]=p.catch(function(){delete FOTO[k];return '';});
+  return FOTO[k];
+}
+function prendi(j){
+  if(j&&j.token)tieni(j.token);
+  if(j&&j.personaggi){
+    Q={aperte:j.aperte,prenotati:j.prenotati,personaggi:j.personaggi,io:j.io||null};giu=false;
+    if(!Q.io&&token&&!j.token)tieni(null);
+  }
+}
+/* Navigazione e sincronizzazione. La risposta di un vecchio sondaggio non deve sovrascrivere una prenotazione. */
+const el=id=>D.getElementById(id);
+const scheda=el('scheda'), dentro=el('dentro'), firma=el('firma');
+const sezioni=['lettera','serata','ruoli','rsvp'];
+const aperta='busta-nera-aperta';
+let progressivo=0, soloLiberi=false, attuale='', dettaglio='', animazione=0;
+function segnala(){
+  const avviso=cart.querySelector('.errore');
+  if(avviso && attuale==='rsvp'){
+    avviso.tabIndex=-1;
+    avviso.focus({preventScroll:true});
+    avviso.scrollIntoView({block:'center'});
+  }
+}
+async function aggiorna(){
+  const numero=++progressivo;
+  try{
+    const j=await api('stato');
+    if(numero!==progressivo)return;
+    if(j.giocoAttivo){location.replace('/gioco/');return;}
+    if(!Array.isArray(j.personaggi))throw Error('stato');
+    prendi(j);
+  }catch(e){if(numero!==progressivo)return;if(!Q)giu=true;}
+  disegna();
+}
+async function manda(percorso,dati,poi){
+  if(occupato)return;
+  ++progressivo;occupato=true;errore='';disegna();
+  let j;
+  try{j=await api(percorso,dati);}
+  catch(e){j={errore:'rete',messaggio:'Non riesco a raggiungere il Conte. Controlla la connessione e riprova.'};}
+  occupato=false;caricaFoto=false;
+  if(j.personaggi)prendi(j);
+  if(j.errore){
+    errore=j.messaggio||'Qualcosa non ha funzionato. Riprova tra poco.';
+    if(j.errore==='gioco'){location.replace('/gioco/');return;}
+    if(j.errore==='accesso'){
+      tieni(null);vista='login';Q=null;chiedi='';scelta=null;errore='Rientra con il tuo PIN.';disegna();await aggiorna();return;
+    }
+    if(['preso','riservato','attesa'].includes(j.errore))scelta=null;
+    if(j.errore==='chiuse')aggiorna();
+  }else if(poi)poi(j);
+  disegna();
+  if(errore)segnala();
+}
+function controllo(){if(!D.hidden&&!occupato&&!caricaFoto)aggiorna();}
+setInterval(controllo,20000);
+D.addEventListener('visibilitychange',controllo);
+window.addEventListener('online',controllo);
+
+function vai(id,registra=true){
+  if(!sezioni.includes(id))id='lettera';
+  if(scheda.open)scheda.close();
+  if(registra&&attuale!==id){
+    try{history.pushState({pagina:id},'', '#'+id);}catch(e){}
+  }
+  attuale=id;
+  root.classList.add('gia');root.classList.remove('aperta');
+  try{localStorage.setItem(aperta,'1');}catch(e){}
+  sezioni.forEach(s=>el(s).classList.toggle('attiva',s===id));
+  for(const t of el('sale').querySelectorAll('button')){
+    if(t.dataset.sezione===id)t.setAttribute('aria-current','page');
+    else t.removeAttribute('aria-current');
+  }
+  el(id).focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+function chiudi(registra=true){
+  if(scheda.open)scheda.close();
+  clearTimeout(animazione);animazione=0;
+  if(registra&&attuale)try{history.pushState({pagina:''},'',location.pathname+location.search);}catch(e){}
+  attuale='';root.classList.remove('gia','aperta');dentro.classList.remove('fresca');
+  try{localStorage.removeItem(aperta);}catch(e){}
+  window.scrollTo(0,0);D.querySelector('.invita .btn').focus({preventScroll:true});
+}
+function apri(rapido){
+  if(animazione)return;
+  if(rapido){vista='login';errore='';disegna();vai('rsvp');return;}
+  if(fermo){vai('lettera');return;}
+  root.classList.add('aperta');
+  animazione=setTimeout(()=>{animazione=0;dentro.classList.add('fresca');vai('lettera');},1420);
+}
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+const iniziale=location.hash.slice(1);
+if(sezioni.includes(iniziale)||root.classList.contains('gia'))vai(sezioni.includes(iniziale)?iniziale:(token?'rsvp':'lettera'),false);
+try{history.replaceState({pagina:attuale},'');}catch(e){}
+window.addEventListener('popstate',e=>{
+  const id=e.state?.pagina??location.hash.slice(1);
+  if(id)vai(id,false);else chiudi(false);
+});
+if('IntersectionObserver' in window&&!fermo){
+  const scrittura=new IntersectionObserver(v=>{if(v[0].isIntersecting){firma.classList.add('scritta');scrittura.disconnect();}},{threshold:.45});
+  scrittura.observe(firma);
+}else firma.classList.add('scritta');
+const data={};
+for(const parte of new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()))data[parte.type]=parte.value;
+const giorni=(Date.UTC(2026,11,18)-Date.UTC(+data.year,+data.month-1,+data.day))/86400000;
+if(giorni>=0){
+  el('conto').textContent=giorni>1?'Mancano '+giorni+' giorni':giorni===1?'È domani sera':'È stasera';
+  el('conto').hidden=false;
+}
+
+/* L'album rispetta la disponibilità e le regole del server anche per i due ruoli extra. */
+function extraBloccato(id){return false;} /* 12 dicembre: tutti i personaggi liberi da subito */
+function libero(id){return !!(Q?.aperte&&pg(id)?.stato==='libero'&&!extraBloccato(id));}
+function statoRuolo(id){
+  const p=pg(id);
+  if(!p)return '';
+  if(p.mio)return 'Sei tu';
+  if(p.stato==='preso')return p.da?'Scelto da '+p.da:'Già scelto';
+  if(p.stato==='riservato')return 'Riservato';
+  if(p.stato==='attesa'||extraBloccato(id))return 'In attesa';
+  return scelta===id?'Da confermare':'';
+}
+function disegnaNav(){
+  const io=Q?.io;
+  el('rientro').textContent=io?'Il mio invito':'Ho già prenotato';
+  el('nav-rsvp').textContent=io?'Invito':'R.S.V.P.';
+  const tasto=el('serata').querySelector('.avanti');
+  tasto.firstChild.nodeValue=Q?.aperte&&!io?.personaggio?'Scegli il personaggio ':'Scopri i personaggi ';
+}
+function disegnaGalleria(){
+  const io=Q?.io,n=ORDINE.filter(libero).length;
+  if(!n)soloLiberi=false;
+  const filtro=D.querySelector('[data-a="liberi"]');
+  el('quanti').textContent=Q?.aperte?String(n):'';
+  filtro.disabled=!n;
+  filtro.hidden=!Q?.aperte;
+  filtro.setAttribute('aria-pressed',String(soloLiberi));
+  D.querySelector('[data-a="tutti"]').setAttribute('aria-pressed',String(!soloLiberi));
+  el('dopo').hidden=!!io||!Q?.aperte;
+  el('fondo').textContent=io?'Il mio posto':Q&&!Q.aperte?'Entra con il PIN':'Vai alla prenotazione';
+  el('t-invitati').textContent=io?.personaggio||Q&&!Q.aperte?'Gli invitati del Conte':'Chi sarai al ballo?';
+  let testo='Tocca un ritratto per scoprire il ruolo.';
+  if(giu)testo='Disponibilità non aggiornata. Riprova da R.S.V.P.';
+  else if(Q&&!Q.aperte)testo='Le prenotazioni sono chiuse. Puoi ancora sfogliare i ritratti.';
+  else if(io?.personaggio)testo='Interpreti '+PG[io.personaggio].nome+'. '+(n?'Se vuoi cambiare, apri un altro ritratto.':'Non ci sono altri ruoli disponibili.');
+  else if(Q&&!n)testo=io?'Il posto è tuo. Per il personaggio, scrivi al Conte.':'Per ora non ci sono ruoli liberi. Puoi prenotare il posto e sentire il Conte.';
+  if(intro.textContent!==testo)intro.textContent=testo;
+  ORDINE.forEach(id=>{
+    const c=PG[id],li=c.li,p=pg(id),st=p?.mio?'mio':p?.stato||'',testo=statoRuolo(id);
+    li.className=st+(scelta===id?' scelta':'');
+    li.hidden=soloLiberi&&!libero(id);
+    const arco=li.querySelector('.arcofoto');
+    let n=arco.querySelector('.nastro');
+    if(testo){
+      if(!n){n=D.createElement('span');n.className='nastro';arco.appendChild(n);}
+      if(n.textContent!==testo)n.textContent=testo;
+    }else if(n)n.remove();
+    li.querySelector('button').setAttribute('aria-label','Apri il ritratto di '+c.nome+(testo?', '+testo:''));
+    const v=p?.foto?id+':'+p.foto:'';
+    if(v!==(li.dataset.foto||'')){
+      li.dataset.foto=v;
+      arco.querySelector('.med')?.remove();
+      if(v)fotoDi(id,p.foto).then(url=>{
+        if(!url||li.dataset.foto!==v||arco.querySelector('.med'))return;
+        const s=D.createElement('span'),im=new Image();
+        s.className='med';im.className='epoca';im.alt='';im.src=url;s.appendChild(im);arco.appendChild(s);
+      });
+    }
+  });
+  if(scheda.open)mostraRitratto(dettaglio);
+}
+function album(){return ORDINE.filter(id=>!soloLiberi||libero(id)||id===dettaglio);}
+function mostraRitratto(id){
+  dettaglio=id;
+  const c=PG[id],elenco=album();
+  el('foto-ruolo').src=c.img;
+  el('nome-ruolo').textContent=c.nome;
+  el('posizione').textContent='Ritratto '+(elenco.indexOf(id)+1)+' di '+elenco.length;
+  el('mestiere').textContent=c.ruolo+', '+c.eta+' anni';
+  el('storia').textContent=c.storia;
+  el('abito').textContent=c.stile;
+  for(const t of scheda.querySelectorAll('.sfoglia button'))t.style.visibility=elenco.length>1?'visible':'hidden';
+  const az=el('azione-ruolo');
+  let stato=statoRuolo(id);
+  if(pg(id)?.stato==='attesa')stato='Entra in scena dopo la scelta degli altri ruoli.';
+  if(extraBloccato(id)&&pg(id)?.stato==='libero')stato='Questo ruolo è per chi è ancora senza personaggio.';
+  const h=libero(id)?'<button type="button" class="btn" data-a="sono">Sarò io</button>':pg(id)?.mio?'<button class="btn" data-a="vaiRsvp">Il mio posto</button>':esc(stato||(!Q?'Disponibilità da verificare':'Prenotazioni chiuse'));
+  if(az.innerHTML!==h)az.innerHTML=h;
+  if(!scheda.open){scheda.showModal();scheda.scrollTop=0;}
+}
+function sfoglia(verso){
+  const a=album();mostraRitratto(a[(a.indexOf(dettaglio)+verso+a.length)%a.length]);scheda.scrollTop=0;
+}
+scheda.addEventListener('keydown',e=>{if(e.key==='ArrowRight')sfoglia(1);if(e.key==='ArrowLeft')sfoglia(-1);});
+scheda.addEventListener('click',e=>{
+  if(e.target!==scheda)return;
+  const r=scheda.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)scheda.close();
+});
+function reset(){
+  bozza={nome:'',cognome:'',pin:'',quota:false};chiedi='';scelta=null;vista='auto';soloLiberi=false;tieni(null);
+  for(const foto of Object.values(FOTO))foto.then(u=>{if(u.startsWith('blob:'))URL.revokeObjectURL(u);});
+  FOTO={};vai('rsvp');
+}
+function cambiaVista(nuova){
+  vista=nuova;errore='';bozza.pin='';disegna();vai('rsvp');
+}
+const A={
+  ritratto:b=>mostraRitratto(b.dataset.pg),prima:()=>sfoglia(-1),succ:()=>sfoglia(1),chiudi:()=>scheda.close(),
+  tutti:()=>{soloLiberi=false;disegnaGalleria();},liberi:()=>{soloLiberi=true;disegnaGalleria();},
+  dopo:()=>{scelta=null;vista='auto';errore='';disegna();vai('rsvp');},
+  sono:()=>{
+    if(!libero(dettaglio))return;
+    scelta=dettaglio;errore='';chiedi='';vista='auto';disegna();vai('rsvp');
+  },
+  vaiRsvp:()=>vai('rsvp'),vai:()=>{errore='';disegna();vai('ruoli');},
+  lasciaScelta:()=>{scelta=null;errore='';disegna();vai(Q.io?.personaggio?'rsvp':'ruoli');},
+  login:()=>cambiaVista('login'),iscrizione:()=>cambiaVista('auto'),
+  pin:b=>{const p=el('f-pin');p.type=p.type==='password'?'text':'password';b.textContent=p.type==='password'?'Mostra':'Nascondi';b.setAttribute('aria-label',b.textContent+' PIN');},
+  riprova:()=>{giu=false;vistaK=null;disegna();aggiorna();},
+  conferma:()=>{if(scelta)manda('scegli',{personaggio:scelta},()=>{scelta=null;vai('rsvp');});},
+  chiediAnnulla:()=>{chiedi='annulla';errore='';disegna();cart.querySelector('.cambio:last-child')?.scrollIntoView({block:'center'});},
+  resta:()=>{chiedi='';disegna();},
+  annulla:()=>manda('annulla',{},reset),
+  esci:()=>manda('esci',{},reset),
+  togliFoto:()=>manda('foto',{foto:null})
+};
+D.addEventListener('click',e=>{
+  const b=e.target.closest('button');
+  if(!b||b.disabled||occupato||caricaFoto)return;
+  if(b.hasAttribute('data-apri'))apri(b.dataset.apri==='rsvp');
+  else if(b.hasAttribute('data-chiudi'))chiudi();
+  else if(b.dataset.sezione)vai(b.dataset.sezione);
+  else if(b.dataset.a&&A[b.dataset.a])A[b.dataset.a](b);
+});
+var FREGIO='<div class="linea" aria-hidden="true"><i></i></div>';
+var SPUNTA='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#fdf1ec" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.500 4.500L19 7.500"/></svg>';
+function campi(login){
+  return '<div class="campo"><label for="f-nome">Nome</label><input id="f-nome" name="nome" autocomplete="given-name" autocapitalize="words" maxlength="40" value="'+esc(bozza.nome)+'"></div>'+
+   '<div class="campo"><label for="f-cognome">Cognome</label><input id="f-cognome" name="cognome" autocomplete="family-name" autocapitalize="words" maxlength="40" value="'+esc(bozza.cognome)+'"></div>'+
+   '<div class="campo pin"><label for="f-pin">'+(login?'Il tuo PIN':'PIN di quattro cifre')+'</label><input id="f-pin" name="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" value="'+esc(bozza.pin)+'"><button type="button" data-a="pin" class="link" aria-label="Mostra PIN">Mostra</button>'+(login?'':'<p class="aiuto">Sceglilo tu. Ti serve per rientrare, anche la sera della cena.</p>')+'</div>';
+}
+function rigaScelta(id,sopra){var c=PG[id];return '<div class="scelto"><div class="arcofoto"><img src="'+c.img+'" alt=""></div><div><span class="k">'+sopra+'</span><b>'+esc(c.nome)+'</b><span class="r">'+esc(c.ruolo)+'</span></div></div>';}
+function err(){return errore?'<p class="errore" role="alert">'+esc(errore)+'</p>':'';}
+function spento(){return occupato?' disabled':'';}
+function coda(){
+  var io=Q.io;
+  if(chiedi==='annulla')return '<div class="cambio"><p>Sicuro? Il tuo posto'+(io.personaggio?' e il tuo personaggio tornano liberi':' torna libero')+' per gli altri.</p><button class="btn rosso" type="button" data-a="annulla"'+spento()+'>Sì, non vengo più</button><button class="link" type="button" data-a="resta">Resto</button></div>';
+  return '<div class="fila">'+(io.personaggio&&Q.aperte?'<button class="link" type="button" data-a="vai">Cambia personaggio</button>':'')+'<button class="link" type="button" data-a="chiediAnnulla">Non posso più venire</button><button class="link" type="button" data-a="esci">Esci da questo telefono</button></div>';
+}
+function vIscrizione(){
+  var p=scelta&&pg(scelta),okS=p&&libero(p.id);
+  return FREGIO+'<h2 id="t-rsvp">R.S.V.P.</h2><p class="voce">Conte, sarò dei vostri.</p>'+
+   (okS?rigaScelta(scelta,'Hai scelto')+'<button type="button" class="link" data-a="vai">Cambia personaggio</button>':'<p class="aiuto centro">Puoi prenotare il posto e scegliere il personaggio più avanti.</p><button class="link" type="button" data-a="vai">Vai ai personaggi</button>')+
+   '<form data-f="prenota" novalidate>'+campi(false)+
+   '<label class="spunta"><input type="checkbox" name="quota"'+(bozza.quota?' checked':'')+'><span class="q">'+SPUNTA+'</span><span>Porto 10 euro per il montepremi: chi vince prende tutto.</span></label>'+
+   err()+'<button class="btn scuro" type="submit"'+spento()+'>'+(occupato?'Un momento…':'Prenoto il mio posto')+'</button></form>'+
+   '<button class="link" type="button" data-a="login">Ho già prenotato</button>';
+}
+function vLogin(){
+  return FREGIO+'<h2 class="piano" id="t-rsvp">Il tuo invito</h2><p class="voce">'+(Q.aperte?'Rientra con i dati della prenotazione.':'Le prenotazioni sono chiuse. Chi ha già prenotato entra da qui.')+'</p>'+
+   '<form data-f="entra" novalidate>'+campi(true)+err()+'<button class="btn scuro" type="submit"'+spento()+'>'+(occupato?'Un momento…':'Entra')+'</button></form>'+
+   '<p class="aiuto centro">PIN dimenticato? Chiedine uno nuovo al Conte.</p>'+
+   (Q.aperte?'<button class="link" type="button" data-a="iscrizione">Non ho ancora prenotato</button>':'');
+}
+function vSenza(io){
+  var p=scelta&&pg(scelta),okS=p&&libero(p.id);
+  var h=FREGIO+'<h2 class="piano" id="t-rsvp">Posto prenotato</h2><p class="voce">'+esc(io.nome)+', il Conte la aspetta.</p>';
+  if(!Q.aperte)h+='<p class="aiuto centro">Le prenotazioni sono chiuse: il personaggio te lo assegna il Conte.</p>'+err();
+  else if(okS)h+=rigaScelta(scelta,'Hai scelto')+err()+'<button class="btn scuro" type="button" data-a="conferma"'+spento()+'>'+(occupato?'Un momento…':'Confermo: sarò io')+'</button><button class="link" type="button" data-a="lasciaScelta">Ne guardo un altro</button>';
+  else h+='<p class="aiuto centro">Ora scegli il tuo personaggio tra i ritratti disponibili.</p>'+err()+'<button class="btn scuro" type="button" data-a="vai">Vai ai personaggi</button>';
+  return h+coda();
+}
+function ritratto(io){
+  var h='<div class="sezione"><p class="k">Un ritratto per l’album del Conte</p>';
+  if(caricaFoto)h+='<p class="nota">Carico il ritratto…</p>';
+  else if(io.foto)h+='<div class="fotina">'+(miaFoto?'<img class="epoca" src="'+miaFoto+'" alt="Il tuo ritratto">':'')+'</div><p class="nota">Fatto. A tavola si capirà chi interpreta chi.</p><label class="tasto" for="f-foto">Cambia foto</label><button class="link" type="button" data-a="togliFoto">Togli la foto</button>';
+  else h+='<p class="nota">Facoltativo. Aggiungi una tua foto: prende l’aspetto di un ritratto del 1926 e sarà visibile agli altri prenotati e alla regia.</p><label class="tasto" for="f-foto">Scatta o scegli una foto</label>';
+  return h+'<input class="nascosto" id="f-foto" type="file" accept="image/*"></div>';
+}
+function vCon(io){
+  var c=PG[io.personaggio],p=scelta&&scelta!==io.personaggio&&pg(scelta),okS=p&&libero(p.id)&&Q.aperte;
+  var h='<p class="k">Posto prenotato</p><div class="eroe"><div class="raggi"></div><div class="arcofoto"><img src="'+c.img+'" alt="Ritratto di '+esc(c.nome)+'"></div>'+(io.foto&&miaFoto?'<span class="med"><img class="epoca" src="'+miaFoto+'" alt=""></span>':'')+'</div>'+
+   '<h2 class="nome" id="t-rsvp">'+esc(c.nome)+'</h2><p class="ruolo">'+esc(c.ruolo)+'</p><p class="voce">'+esc(io.nome)+', quella sera sarai tu.</p>';
+  if(okS)h+='<div class="cambio">'+rigaScelta(scelta,'Vuoi cambiare?')+'<p>Se confermi, '+esc(c.nome)+' torna libero per gli altri.</p>'+err()+'<button class="btn scuro" type="button" data-a="conferma"'+spento()+'>'+(occupato?'Un momento…':'Confermo il cambio')+'</button><button class="link" type="button" data-a="lasciaScelta">Resto '+esc(c.nome)+'</button></div>';
+  else h+=err();
+  h+='<div class="sezione"><p class="k">Chi sei</p><p class="storia">'+esc(c.storia)+'</p></div>'+(io.segreto?'<details class="sezione segreto-pg"><summary class="k">Il tuo segreto inconfessabile (tocca per leggerlo, senza farlo vedere)</summary><p class="storia">'+esc(io.segreto)+'</p>'+(io.vizi&&io.vizi.length?'<p class="stile">I tuoi vizi: <b>'+esc(io.vizi.join(', '))+'</b>. Al processo gli indizi parleranno di vizi.</p>':'')+'</details>':'')+'<div class="sezione"><p class="k">Come vestirti</p><p class="stile">'+esc(c.stile)+'</p></div>'+ritratto(io)+
+   '<div class="sezione"><p class="k">Quando</p><p class="dato">Venerdì 18 dicembre, aperitivo alle 19:30</p><p class="nota">[indirizzo della cena]<br>Porta il telefono carico e 10 € per il montepremi. Ricorda il tuo PIN.</p><div class="indicazioni"><a class="tasto" href="/busta-nera.ics">Calendario</a><a class="tasto" href="https://www.google.com/maps/search/?api=1&amp;query=Villa+Ardenghi" target="_blank" rel="noopener">Apri la mappa</a></div></div>';
+  return h+coda();
+}
+function cartoncino(){
+  if(giu||!Q)return FREGIO+'<h2 id="t-rsvp">R.S.V.P.</h2>'+(giu?'<p class="voce">Le prenotazioni non rispondono in questo momento.</p><button class="btn scuro" type="button" data-a="riprova">Riprova</button>':'<p class="voce">Un momento…</p>');
+  var io=Q.io;
+  if(!io)return vista==='login'||!Q.aperte?vLogin():vIscrizione();
+  return io.personaggio?vCon(io):vSenza(io);
+}
+function disegnaCartoncino(){
+  var io=Q&&Q.io,p=scelta?pg(scelta):null;
+  var k=[giu?1:0,Q?1:0,Q&&Q.aperte?1:0,vista,io?io.nome+'|'+io.cognome+'|'+io.personaggio+'|'+io.foto:'',scelta||'',p?p.stato:'',errore,occupato?1:0,chiedi,caricaFoto?1:0,miaFoto?1:0,io&&io.segreto?1:0].join('~');
+  if(k===vistaK)return;
+  var prima=D.activeElement, campo=cart.contains(prima)&&prima.id;
+  vistaK=k;cart.innerHTML=cartoncino();
+  if(campo&&!occupato&&D.getElementById(campo))D.getElementById(campo).focus({preventScroll:true});
+}
+function curaMiaFoto(){
+  var io=Q&&Q.io,k=io&&io.personaggio&&io.foto?io.personaggio+':'+io.foto:'';
+  if(k===miaFotoK)return;
+  miaFotoK=k;miaFoto='';
+  if(k)fotoDi(io.personaggio,io.foto).then(function(u){if(miaFotoK===k){miaFoto=u||'';disegnaCartoncino();}});
+}
+function disegna(){
+  var p=scelta&&Q?pg(scelta):null;
+  if(scelta&&p&&!libero(p.id)){
+    if(!p.mio&&!errore&&Q.aperte)errore='Il personaggio scelto non è più disponibile. Scegline un altro o prenota solo il posto.';
+    scelta=null;
+  }
+  curaMiaFoto();disegnaGalleria();disegnaCartoncino();disegnaNav();
+}
+cart.addEventListener('input',function(e){
+  var t=e.target;
+  if(t.name==='nome'||t.name==='cognome')bozza[t.name]=t.value;
+  else if(t.name==='pin'){var v=t.value.replace(/\D/g,'').slice(0,4);if(v!==t.value)t.value=v;bozza.pin=v;}
+});
+cart.addEventListener('change',function(e){
+  var t=e.target;
+  if(t.name==='quota'){bozza.quota=t.checked;return;}
+  if(t.id!=='f-foto'||!t.files||!t.files[0]||occupato)return;
+  caricaFoto=true;errore='';disegna();
+  leggiFoto(t.files[0]).then(function(u){
+    manda('foto',{foto:u},function(j){if(j.io&&j.io.foto&&j.io.personaggio)FOTO[j.io.personaggio+':'+j.io.foto]=Promise.resolve(u);});
+  }).catch(function(){caricaFoto=false;errore='Non riesco a leggere questa foto. Provane un’altra.';disegna();});
+});
+cart.addEventListener('submit',function(e){
+  e.preventDefault();
+  var datiForm=new FormData(e.target);
+  bozza.nome=datiForm.get('nome')||'';bozza.cognome=datiForm.get('cognome')||'';bozza.pin=datiForm.get('pin')||'';
+  var f=e.target.getAttribute('data-f'),nome=bozza.nome.trim(),cognome=bozza.cognome.trim();
+  if(occupato)return;
+  if(!nome||!cognome){errore='Scrivi nome e cognome.';disegna();segnala();return;}
+  if(!/^\d{4}$/.test(bozza.pin)){errore=f==='entra'?'Scrivi il tuo PIN di quattro cifre.':'Il PIN deve avere quattro cifre.';disegna();segnala();return;}
+  if(f==='entra'){
+    manda('entra',{nome:nome,cognome:cognome,pin:bozza.pin},function(){bozza={nome:'',cognome:'',pin:'',quota:false};vista='auto';scelta=null;vai("rsvp");});
+    return;
+  }
+  bozza.quota=datiForm.has('quota');if(!bozza.quota){errore='Per partecipare serve accettare i 10 euro di montepremi.';disegna();segnala();return;}
+  var dati={nome:nome,cognome:cognome,pin:bozza.pin,quota:true};
+  if(scelta)dati.personaggio=scelta;
+  manda('prenota',dati,function(j){
+    bozza={nome:'',cognome:'',pin:'',quota:false};scelta=null;
+    if(j.scelta&&j.scelta.errore)errore='Posto prenotato. '+j.scelta.messaggio+' Scegline un altro tra gli invitati.';
+    vai("rsvp");
+  });
+});
+
+disegna();aggiorna();
+})();
+</script>
+</body>
+</html>
