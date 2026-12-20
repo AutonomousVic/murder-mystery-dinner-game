@@ -79,5 +79,3 @@ See the "What we learned" section of the [showcase page](https://autonomousvic.g
 [MIT](LICENSE), covering everything in this repository: code, texts, character stories and images. The bundled fonts keep their own license (below).
 
 Fonts under the SIL Open Font License: Forum (Denis Masharov), Jost (Indestructible Type), Cormorant Garamond (Christian Thalmann), Mrs Saint Delafield (Alejandro Paul).
-
-Built by the Count, with Claude.
