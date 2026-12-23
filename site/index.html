@@ -1,160 +1,30 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#143a35">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0b2321">
-<title>La Busta Nera</title>
-<link rel="icon" href="/favicon.svg">
-<style>
-@font-face{font-family:Forum;src:url(/fonts/forum.woff2) format('woff2');font-display:swap}
-@font-face{font-family:Jost;src:url(/fonts/jost.woff2) format('woff2');font-display:swap}
-@font-face{font-family:Cormorant;src:url(/fonts/cormorant-500.woff2) format('woff2');font-display:swap}
-@font-face{font-family:Cormorant;font-style:italic;src:url(/fonts/cormorant-500i.woff2) format('woff2');font-display:swap}
-:root{--verde:#0b2321;--crema:#f6ecd4;--carta:#fbf4e3;--oro:#c9a86a;--vino:#6e1a24;--inchiostro:#2b1b16}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:var(--verde) url(/img/grana.png);color:var(--crema);font:16px/1.5 Jost,system-ui,sans-serif;padding:max(18px,env(safe-area-inset-top)) 16px 40px}
-main{max-width:440px;margin:0 auto}
-.testata{text-align:center;margin:14px 0 18px}
-.testata img{width:84px;height:auto;opacity:.9}
-.testata h1{font:400 34px/1.05 Forum,serif;letter-spacing:.08em;margin:8px 0 4px;color:var(--crema)}
-.testata p{margin:0;font:italic 18px/1.3 Cormorant,Georgia,serif;color:#e2cfa5}
-.carta{background:var(--carta);color:var(--inchiostro);border-radius:14px;padding:22px 20px;box-shadow:0 0 0 1px var(--oro) inset,0 0 0 6px rgba(0,0,0,.25)}
-h2{font:400 26px/1.1 Forum,serif;letter-spacing:.04em;text-align:center;margin:4px 0 6px}
-.ruolo{text-align:center;font:italic 18px/1.3 Cormorant,Georgia,serif;margin:0 0 14px;color:#5b4636}
-label{display:block;font-size:14px;margin:12px 0 4px;color:#5b4636}
-input{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:1px solid #b99b6b;border-radius:10px;background:#fff;color:var(--inchiostro)}
-input:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--vino);outline-offset:2px}
-.btn{display:block;width:100%;margin-top:18px;font:500 17px Jost,sans-serif;padding:14px;border:0;border-radius:999px;background:var(--vino);color:var(--crema);cursor:pointer;min-height:48px}
-.btn:disabled{opacity:.6}
-.errore{color:#9b1b20;margin:12px 0 0}
-.nota{font-size:14px;color:#6b5848;text-align:center;margin:12px 0 0}
-.ritratto{width:min(240px,70%);margin:0 auto 14px;border-radius:120px 120px 10px 10px;overflow:hidden;box-shadow:0 0 0 2px var(--oro)}
-.ritratto img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
-.sez{border-top:1px solid #d8c39a;margin-top:16px;padding-top:14px}
-.k{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--vino);margin:0 0 6px}
-.storia{font:500 19px/1.4 Cormorant,Georgia,serif;margin:0}
-details.segreto{border:1px dashed var(--vino);border-radius:10px;padding:12px 14px;background:#fff8ec;margin-top:16px}
-details.segreto summary{cursor:pointer;font-weight:500;color:var(--vino);list-style:none;min-height:28px}
-details.segreto summary::-webkit-details-marker{display:none}
-details.segreto[open] summary{margin-bottom:8px}
-.vizi{margin:10px 0 0;font-size:15px}
-.lettera{margin-top:10px;padding:10px 12px;border:1px solid #d8c39a;border-radius:8px;background:#fffdf7}
-.lettera b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--vino);font-weight:500}
-.lettera p{margin:4px 0 0;font:italic 500 18px/1.35 Cormorant,Georgia,serif}
-.regola{font-size:15px;margin:10px 0 0;line-height:1.45}
-.piede{text-align:center;margin-top:16px}
-.link{background:none;border:0;color:#e2cfa5;font:inherit;font-size:15px;text-decoration:underline;cursor:pointer;min-height:44px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-
-body{background:url(/img/grana.png),radial-gradient(ellipse at 50% 20%,#235047,#0c2422 75%);background-blend-mode:soft-light,normal}
-.testata{margin:5px 0 19px}
-.testata h1,.marchio{display:block;color:transparent;font-size:0;background:linear-gradient(135deg,#fff1bc,#cca15e 35%,#f8deb3 63%,#ca9852);mask:url(/img/logo.svg) center/contain no-repeat;-webkit-mask:url(/img/logo.svg) center/contain no-repeat;width:215px;aspect-ratio:5.12;margin:0 auto 9px}
-.carta{background:linear-gradient(#fff2db80,#fff2db80),url(/img/grana.png),linear-gradient(110deg,#f6ead7,#fffaeb 50%,#f1dfbf);border:1px solid #d5b888;border-radius:5px;outline:1px solid #bc9a6f;outline-offset:-7px;box-shadow:0 10px 24px #02141344}
-.carta h2{color:#5f161e;font-size:31px;letter-spacing:0}
-.btn{border-radius:5px;background:linear-gradient(155deg,#165648,#0b352f);color:#fff3d3;outline:1px solid #d6af6b;outline-offset:-5px}
-.btn:focus-visible{outline:3px solid #c89759;outline-offset:2px}
-.raggi{background:url(/img/raggiera.svg) no-repeat center 44%/min(100%,284px);padding:4px 0;margin:6px 0 12px}
-.raggi .ritratto{width:128px;border-radius:100px 100px 6px 6px;margin:0 auto;overflow:hidden}
-details.segreto{margin:0;border:0;border-top:1px solid #c9ab7f;background:transparent;padding:0;border-radius:0}
-details.segreto summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 3px;line-height:1.35;min-height:50px}
-details.segreto summary::after{content:'+';font:24px/1 Forum}
-details.segreto[open] summary::after{content:'−'}
-details.segreto[open]{padding-bottom:14px}
-.attesa{color:#10483d;text-align:center;padding:11px 15px;background:#1a544412;font-size:15px;line-height:1.3;border-radius:5px}
-.errore:empty{display:none}
-.servizi{display:flex;gap:10px;margin-top:12px}
-.servizi a{padding:10px;display:grid;place-items:center;flex:1;min-height:44px;color:#5f161e;border:1px solid #bb945d;border-radius:4px;text-decoration:none}
-@media(max-height:700px){.testata h1{width:170px}.raggi .ritratto{width:96px}.raggi{background-size:218px}.carta{padding:20px}.carta h2{font-size:27px}}
-
-</style>
+<title>La Busta Nera · Cena con delitto</title>
+<meta name="description" content="Il Conte Ottavio Ardenghi la invita al Gran Ballo d’Inverno.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="La Busta Nera">
+<meta property="og:description" content="Il Conte Ottavio Ardenghi la invita al Gran Ballo d’Inverno. Chi non verrà vedrà la sua busta aperta per prima.">
+<meta property="og:url" content="https://example.com/">
+<meta property="og:image" content="https://example.com/img/invito-deco.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/forum.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/stile.css">
 </head>
 <body>
-<main>
-  <div class="testata"><h1>LA BUSTA NERA</h1><p>Villa Ardenghi, 18 dicembre 1926</p></div>
-  <div id="app"><section class="carta"><p class="nota">Un momento…</p></section></div>
-</main>
-<script>
-{
-const PG={"lapo": {"nome": "Lapo Ardenghi", "ruolo": "Nipote ed erede del Conte", "eta": 27, "stile": "Elegante ma spaccone: papillon bianco, spilla marinaresca, bicchiere sempre pieno.", "storia": "Unico nipote del Conte e, sulla carta, futuro padrone di Villa Ardenghi. Racconta volentieri le sue imprese da ufficiale di Marina e vive dell’assegno che gli passa col contagocce l’odiato Avv. Moretti."}, "lulu": {"nome": "Lulù Delacroix", "ruolo": "Cantante jazz parigina", "eta": 28, "stile": "Diva anni ’20: caschetto mosso, rossetto scuro, paillettes, risata brillante.", "storia": "Arrivata sei mesi fa nei caffè di Firenze con le valigie piene di etichette di Montmartre, canta jazz con un accento parigino irresistibile. È la compagna del Cap. Rinaldi, che ha conosciuto a Parigi."}, "bruni": {"nome": "Dott. Ettore Bruni", "ruolo": "Medico di famiglia degli Ardenghi", "eta": 48, "stile": "Gentiluomo posato ma stanco: occhiali sottili, orologio da taschino, aria da medico di provincia.", "storia": "Da dieci anni è l’uomo più rispettabile di San Miniato: cura il cuore del Conte, calma i nervi di Donna Beatrice e visita gratis i cani di Beppe. Fa coppia con Matilde Corsini. La sua vecchia borsa medica non lo lascia mai."}, "corsini": {"nome": "Matilde Corsini", "ruolo": "Giornalista de «La Nazione»", "eta": 31, "stile": "Elegante e graffiante: abito chic, perle, taccuino sempre pronto, sguardo curioso.", "storia": "Cronista ambiziosa de «La Nazione», annota sul taccuino ogni pettegolezzo di San Miniato. È la compagna del Dott. Bruni. Odia le droghe con tutta se stessa: l’oppio le ha portato via mezza famiglia."}, "moretti": {"nome": "Avv. Giacomo Moretti", "ruolo": "Amministratore dei beni del Conte", "eta": 42, "stile": "Impeccabile, freddo e severo: abito scuro perfetto, cravatta austera, aria da notaio.", "storia": "Giurista severo laureato a Bologna, da cinque anni tiene i conti di Villa Ardenghi ed è inflessibile con tutti. Ha sposato Assunta Ferraro con un matrimonio riparatore. Con Ludovico Bellini non si parla da anni."}, "beatrice": {"nome": "Donna Beatrice Ardenghi", "ruolo": "Sorella del Conte", "eta": 34, "stile": "Aristocratica magnetica: velluto scuro, collana verde ben visibile, portamento fiero.", "storia": "Sorella del Conte, l’unica che tiene testa al suo sarcasmo, anche se l’eredità paterna è andata quasi tutta a lui. Ha conosciuto il marito Corrado al casinò di Sanremo e non esce mai senza gli smeraldi di famiglia."}, "corrado": {"nome": "Ing. Corrado Valli", "ruolo": "Marito di Beatrice, direttore della fabbrica", "eta": 36, "stile": "Uomo moderno degli anni ’20: abito scuro ben tagliato, aria concreta, mente analitica.", "storia": "Laureato al Politecnico di Milano, dirige la fabbrica meccanica degli Ardenghi e sopporta a fatica i no del cognato Ottavio. Ha vissuto a Parigi per affari, poi ha conosciuto Beatrice al casinò di Sanremo e l’ha sposata."}, "bellini": {"nome": "Ludovico Bellini", "ruolo": "Mercante d’arte fiorentino", "eta": 45, "stile": "Esteta eccentrico: velluto, fazzoletto di seta al collo, monocolo o lente, modi teatrali.", "storia": "Ha una galleria nel cuore di Firenze e consiglia quadri al Conte e a Donna Beatrice. Esteta raffinato, è il compagno della Marchesa Della Torre. Non rivolge la parola all’Avv. Moretti, e la cosa è reciproca."}, "rinaldi": {"nome": "Cap. Leone Rinaldi", "ruolo": "Aviatore ed eroe di guerra", "eta": 35, "stile": "Teatrale e galante: giacca taglio militare blu navy, medaglia lucida, baffi curati.", "storia": "Baffi fieri e medaglia sul petto, incanta i salotti con i racconti dei suoi duelli aerei nella Grande Guerra, finita per lui in un campo di prigionia. A Parigi ha conosciuto Lulù, e non l’ha più lasciata."}, "ferraro": {"nome": "Assunta Ferraro", "ruolo": "Governante storica della villa", "eta": 56, "stile": "Severa e impeccabile: abito nero con dettaglio bianco, postura dritta, occhi ovunque.", "storia": "Da trent’anni governa Villa Ardenghi e ne conosce ogni corridoio. Ama Donna Beatrice come una figlia e non sopporta l’arroganza del Conte. È la moglie dell’Avv. Moretti: un matrimonio riparatore, non d’amore."}, "beppe": {"nome": "Beppe «il Trifolao»", "ruolo": "Cercatore di tartufi", "eta": 52, "stile": "Rustico vestito a festa: tweed marrone, coppola o bretelle, parlata colorita e furba.", "storia": "Da vent’anni porta i tartufi nelle cucine della villa e della Marchesa. Deve un favore al Dott. Bruni, che gli ha salvato il cane, e litiga con Assunta in cucina e con Moretti sui conti. Stasera è venuto da solo."}, "marchesa": {"nome": "Marchesa Margherita Della Torre", "ruolo": "Vicina di tenuta", "eta": 46, "stile": "Gran dama di provincia: raso argento, stola sulle spalle, perle, ironia tagliente.", "storia": "Vedova brillante e regina del galateo di San Miniato, frequenta la villa da vent’anni ma non ha mai perdonato agli Ardenghi una vecchia lite sui confini. È la compagna di Ludovico Bellini."}};
-const CH='busta-nera-token', app=document.getElementById('app');
-let token=null; try{token=localStorage.getItem(CH);}catch(e){}
-const esc=(s)=>String(s==null?'':s).replace(/[&<>"']/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function tieni(t){token=t||null;try{t?localStorage.setItem(CH,t):localStorage.removeItem(CH);}catch(e){}}
-function api(metodo,p,dati){const h={'Content-Type':'application/json'};if(token)h.Authorization='Bearer '+token;return fetch(p,{method:metodo,headers:h,body:dati?JSON.stringify(dati):undefined}).then((r)=>r.json().catch(()=>({})).then((j)=>{j._s=r.status;return j;}));}
-function accesso(err){
-  app.innerHTML='<section class="carta"><h2>Entra</h2><p class="ruolo">Nome, cognome e il PIN che hai scelto quando ti sei prenotato.</p>'+
-    '<form id="f"><label for="n">Nome</label><input id="n" autocomplete="given-name" required><label for="c">Cognome</label><input id="c" autocomplete="family-name" required>'+
-    '<label for="p">PIN</label><input id="p" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required>'+
-    '<p class="errore" role="alert">'+esc(err||'')+'</p>'+'<button class="btn" type="submit">Entra</button></form><p class="nota">PIN dimenticato? Scrivi al Conte.</p></section>';
-  document.getElementById('f').addEventListener('submit',(e)=>{
-    e.preventDefault();const b=e.target.querySelector('[type=submit]');if(b.disabled)return;b.disabled=true;b.textContent='Ingresso…';
-    function avvisa(t){
-      b.disabled=false;b.textContent='Entra';
-      const msg=app.querySelector('.errore');if(msg)msg.textContent=t;
-      const p=document.getElementById('p');if(p){p.type='password';p.focus();p.select();}
-    }
-    api('POST','/api/entra',{nome:document.getElementById('n').value,cognome:document.getElementById('c').value,pin:document.getElementById('p').value}).then((j)=>{
-      if(j.token){tieni(j.token);mostra(j);controlla();}else avvisa(j.messaggio||'Nome o PIN non corrispondono.');
-    }).catch(()=>avvisa('Rete assente. Riprova.'));
-  });
-}
-function mostra(j){
-  if(j.giocoAttivo){location.replace('/gioco/');return;}
-  const io=j.io;
-  if(!io){tieni(null);accesso();return;}
-  if(!io.personaggio||!PG[io.personaggio]){app.innerHTML='<section class="carta"><h2>Benvenuto, '+esc(io.nome)+'</h2><p class="ruolo">Non hai ancora un personaggio: chiedi al Conte.</p></section><div class="piede"><button class="link" id="esci">Esci da questo telefono</button></div>';document.getElementById('esci').onclick=esci;return;}
-  const c=PG[io.personaggio];
-  app.innerHTML='<section class="carta"><p class="k" style="text-align:center">Stasera sei</p><div class="raggi"><div class="ritratto"><img id="ritr" src="/img/'+esc(io.personaggio)+'.webp" alt="Ritratto di '+esc(c.nome)+'"></div></div>'+
-    '<h2>'+esc(c.nome)+'</h2><p class="ruolo">'+esc(c.ruolo)+', '+c.eta+' anni</p>'+
-    '<p class="attesa" id="attesa">Quando il Conte dà il via, il gioco si apre qui.</p>'+
-    '<details class="segreto"><summary>La tua storia</summary><p class="storia">'+esc(c.storia)+'</p></details>'+
-    (io.segreto?'<details class="segreto"><summary>Leggi il tuo segreto</summary><p class="storia">'+esc(io.segreto)+'</p>'+(io.vizi&&io.vizi.length?'<p class="vizi">I tuoi vizi: <b>'+esc(io.vizi.join(', '))+'</b>. Al processo gli indizi parleranno di vizi.</p>':'')+'</details>'+lettere(io.lettere):'<p class="nota">Il segreto arriva quando il Conte chiude le prenotazioni.</p>')+
-    '<div class="sez"><p class="k">Come vestirti</p><p class="storia" style="font-style:italic">'+esc(c.stile)+'</p></div>'+
-    '<div class="sez"><p class="k">Stasera</p><p style="margin:0">Aperitivo alle 19:30, [indirizzo della cena]. Porta il telefono carico e 10 euro.</p><div class="servizi"><a href="/busta-nera.ics">Calendario</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Villa+Ardenghi" target="_blank" rel="noopener noreferrer">Apri mappa</a></div></div>'+
-    '</section><div class="piede"><p style="margin:0 0 4px;color:#e2cfa5;font-size:14px">Entrato come '+esc(io.nome)+' '+esc(io.cognome)+'</p><button class="link" id="esci">Non sei tu? Esci da questo telefono</button></div>';
-  document.getElementById('esci').onclick=esci;
-  if(io.foto)fetch('/api/foto?p='+encodeURIComponent(io.personaggio),{headers:{Authorization:'Bearer '+token}}).then((r)=>r.ok?r.blob():null).then((b)=>{if(b){const i=document.getElementById('ritr');if(i)i.src=URL.createObjectURL(b);}}).catch(()=>{});
-}
-function lettere(l){
-  if(!l)return '';
-  let h='<details class="segreto"><summary>' + (l.minaccia&&l.informazione?'Apri i due bigliettini':'Apri il bigliettino') + '</summary>';
-  if(l.informazione)h+='<div class="lettera"><b>Una cosa che sai</b><p>«'+esc(l.informazione.testo)+'»</p></div>';
-  if(l.minaccia)h+='<div class="lettera"><b>Una cosa che ti preoccupa</b><p>«'+esc(l.minaccia)+'»</p></div>';
-  return h+'<p class="regola">Stasera potrai <b>smascherare</b> gli altri: scrivi al Conte cosa nasconde qualcuno. Se hai ragione prendi fino a 500 punti e l’altro ne perde fino a 1.500. Se sbagli ne perdi fino a 100. Ascolta le etichette delle buste e fai parlare la gente a tavola.</p></details>';
-}
-function esci(){api('POST','/api/esci',{}).catch(()=>{}).finally(()=>{tieni(null);accesso();});}
-function carica(){
-  if(!token){api('GET','/api/stato').then((j)=>{if(j.giocoAttivo){location.replace('/gioco/');return;}accesso();}).catch(()=>accesso());return;}
-  api('GET','/api/stato').then((j)=>{if(j._s===401||!j.io){if(j.giocoAttivo){location.replace('/gioco/');return;}tieni(null);accesso();return;}mostra(j);}).catch(()=>accesso('Rete assente. Ricarica la pagina.'));
-}
-carica();
-let verifica=false;
-async function controlla(){
-  if(verifica||document.hidden||!token||!document.getElementById('esci'))return;
-  verifica=true;
-  const sessione=token;
-  const c=new AbortController(),limite=setTimeout(()=>c.abort(),7500);
-  try{
-    const r=await fetch('/api/gioco/attivo',{cache:'no-store',signal:c.signal});
-    if(!r.ok)throw Error();
-    const stato=await r.json();if(sessione!==token)return;
-    if(stato.attivo)location.replace('/gioco/');
-    else if(document.getElementById('attesa'))document.getElementById('attesa').textContent='Quando il Conte dà il via, il gioco si apre qui.';
-  }catch{const t=document.getElementById('attesa');if(t)t.textContent='Connessione interrotta. Riprovo tra poco.';}
-  finally{verifica=false;clearTimeout(limite);}
-}
-document.addEventListener('toggle',e=>{
-  if(e.target.matches('details[open]'))app.querySelectorAll('details[open]').forEach(x=>{if(x!==e.target)x.open=false;});
-},true);
-function copri(){app.querySelectorAll('details[open]').forEach(x=>x.open=false);}
-document.addEventListener('visibilitychange',()=>document.hidden?copri():controlla());
-window.addEventListener('pagehide',copri);
-window.addEventListener('pageshow',e=>{if(e.persisted)controlla();});
-window.addEventListener('online',controlla);
-setInterval(controlla,7000);
-}
-</script>
+<div id="app"></div>
+<noscript><p style="padding:30px;color:#f6ecd4">Per prenotare il tuo posto attiva JavaScript.</p></noscript>
+<script src="/js/personaggi.js"></script>
+<script src="/js/comune.js"></script>
+<script src="/js/invito.js"></script>
 </body>
 </html>

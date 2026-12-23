@@ -16,12 +16,15 @@ The game's interface is in Italian.
 |---|---|
 | `site/` | The whole website, ready for Cloudflare Pages |
 | `site/_worker.js` | Game engine and API (Cloudflare Pages advanced mode, about 1,950 lines) |
-| `site/index.html` | Guest login for the evening (name, surname, PIN) |
-| `site/invito/` | Invitation and RSVP site: pick a character, choose a PIN |
+| `site/serata.json` | Date, time, place and invitation texts, in one file |
+| `site/index.html` | Takes each guest where they need to be: invitation, own seat, login (tap your portrait, type your PIN) or game |
+| `site/invito/` | Invitation and RSVP: pick a character, choose a PIN |
 | `site/regia/` | Host console for bookings (password protected) |
 | `site/gioco/`, `site/conte/` | The evening: guest phone and the Count's console |
 | `site/prova/`, `site/conte-prova/` | Test game with four invented characters, separate from the real one |
+| `site/stile.css`, `site/js/` | One stylesheet and the page scripts (`comune.js` is shared, `personaggi.js` holds the public side of the characters) |
 | `site/img/`, `site/fonts/` | Character portraits, decorations, fonts |
+| `prove/` | Automatic tests: `motore.py` plays full games through the API and checks that no phone receives other people's secrets or points, `telefoni.py` plays one in the browser with five phones |
 | `docs/` | The showcase page (GitHub Pages) |
 
 ## Run your own evening
@@ -36,9 +39,9 @@ You need a free Cloudflare account. No build step.
    - Variables and secrets: add a secret `REGIA` (at least 8 characters). It is the host password for `/regia` and `/conte`.
    - Optional: `REGIA_PROVA` for a separate test-game password; `TEMPI=medio` or `TEMPI=veloce` for shorter timers while testing.
 5. Upload `site/` again so the settings take effect.
-6. Send guests the link to `/invito/`. On the night, guests log in at `/`, the host opens `/conte`.
+6. Send guests the link to `/invito/`. On the night, guests open `/` and tap their portrait, the host opens `/conte`.
 
-To try it locally: `npx wrangler pages dev site --d1 DB=local-db --binding REGIA=choose-a-password --binding TEMPI=medio`, then open `/conte-prova/` and four phones (or browser windows) on `/prova/`.
+To try it locally: `npx wrangler pages dev site --d1 DB=local-db --binding REGIA=choose-a-password --binding TEMPI=medio`, then open `/conte-prova/` and four phones (or browser windows) on `/prova/`. The automatic tests start from the same command: see the first lines of each file in `prove/`.
 
 ## Write your own scenario
 
@@ -51,7 +54,7 @@ Everything secret lives in `site/_worker.js`:
 | `LETTERE` | Who knows what about whom: each character's clue (`info`) about another (`su`) and the warning (`minaccia`) they receive |
 | `BASE`, `EXTRA` | Which characters exist |
 
-The public side of each character (name, role, age, story, how to dress) is in `site/index.html` and `site/invito/index.html` (`const PG`). Portraits go in `site/img/<id>.webp`. Date, place and the 10 euro stake are in the invitation pages and `busta-nera.ics`: search for `[indirizzo della cena]` and `[luogo della cena]`.
+The public side of each character (name, role, age, story, how to dress, ties with the others) is in `site/js/personaggi.js`. Portraits go in `site/img/<id>.webp`. Date, time and place are in `site/serata.json`: until you fill them in, the invitation says "Data da decidere", and the calendar link appears by itself once there is a date. The stake is `EURO_A_TESTA` in `site/_worker.js`. For link previews, replace `https://example.com/` in `site/index.html` and `site/invito/index.html` with your address.
 
 The test characters (`PG_PROVA`, `p1` to `p4`) show what a finished entry looks like.
 
