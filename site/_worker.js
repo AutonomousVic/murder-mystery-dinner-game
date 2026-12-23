@@ -134,7 +134,7 @@ async function assegna(db, ospite, c, st) {
 async function stato(request, env) {
   const io = await chi(request, env.DB);
   const dati = pubblico(await quadro(env.DB, io), io);
-  dati.giocoAttivo = await giocoAttivo(env.DB);
+  dati.giocoAttivo = await giocoAttivo(env.DB); dati.quota = EURO_A_TESTA;
   return json(dati);
 }
 
@@ -163,12 +163,24 @@ async function prenota(request, env) {
   return json(Object.assign({ token, scelta }, pubblico(await quadro(db, io), io)));
 }
 
+/* Si entra toccando il proprio ritratto (personaggio + PIN). Nome e cognome restano per chi non ha ancora un personaggio. */
+async function cercaOspite(db, M, b) {
+  if (b.personaggio) return db.prepare('SELECT * FROM ' + M.ospiti + ' WHERE personaggio = ?1').bind(String(b.personaggio)).first();
+  const chiave = chiaveDi(pulisci(b.nome), pulisci(b.cognome));
+  return chiave ? db.prepare('SELECT * FROM ' + M.ospiti + ' WHERE chiave = ?1').bind(chiave).first() : null;
+}
+/* I ritratti da toccare per entrare: solo i personaggi presi, mai i nomi di chi li ha. */
+async function ingresso(db, M) {
+  const os = (await db.prepare('SELECT personaggio FROM ' + M.ospiti).all()).results || [], presi = new Set(os.map((o) => o.personaggio));
+  return json({ personaggi: (M.prova ? PROVA_PG : TUTTI).filter((c) => presi.has(c)), senza: os.filter((o) => !o.personaggio).length });
+}
+
 async function entra(request, env) {
   const db = env.DB, b = await corpo(request);
   if (!b) return no(400, 'richiesta', 'Richiesta non valida.');
-  const chiave = chiaveDi(pulisci(b.nome), pulisci(b.cognome)), pin = String(b.pin == null ? '' : b.pin);
-  const sbagliato = () => no(401, 'credenziali', 'Nome o PIN non corrispondono. Controlla come ti sei prenotato.');
-  const o = chiave ? await db.prepare('SELECT * FROM ospiti WHERE chiave = ?1').bind(chiave).first() : null;
+  const pin = String(b.pin == null ? '' : b.pin);
+  const sbagliato = () => no(401, 'credenziali', b.personaggio ? 'Il PIN non è giusto.' : 'Nome o PIN non corrispondono. Controlla come ti sei prenotato.');
+  const o = await cercaOspite(db, MONDO_VERO, b);
   if (!o) return sbagliato();
   const ora = Date.now();
   if (o.blocco > ora) return no(429, 'blocco', 'Troppi tentativi. Riprova tra qualche minuto, oppure chiedi un PIN nuovo al Conte.');
@@ -1448,7 +1460,7 @@ function scenaFinale(s, passo) {
 
 function vistaOspite(s, id, ora, T) {
   const me = giocatore(s, id), N = s.g.length;
-  const v = { partita: s.creata, fase: s.fase, pausa: !!s.pausa, prova: s.prova, montepremi: N * EURO_A_TESTA, giocatori: s.g.map((x) => ({ pg: x.pg, nome: x.nome, personaggio: PG[x.pg].nome })) };
+  const v = { partita: s.creata, fase: s.fase, pausa: !!s.pausa, prova: s.prova, montepremi: N * EURO_A_TESTA, giocatori: s.g.map((x) => ({ id: x.id, pg: x.pg, nome: x.nome, personaggio: PG[x.pg].nome, svelato: !!smascherati(s)[x.pg] })) };
   if (!me) { v.spettatore = true; return v; }
   const p = PG[me.pg];
   // Il bonus di voto tradirebbe la soluzione già al momento della sentenza.
@@ -1472,6 +1484,12 @@ function vistaOspite(s, id, ora, T) {
       haComprato: a.st === 'chiusa' && a.esito.comp === id };
   }
   if (s.fase === 'biglietto') v.biglietto = { testo: s.prova ? 'Prova riservata. Legga questa nota in silenzio e poi la riponga. «' + p.reato + '»' : BIGLIETTI[s.big[id]](p.reato), letto: !!s.letti[id] };
+  // Le buste già passate: titolo, stato e prezzo, che tutti hanno già visto. Di chi parla solo se il segreto è pubblico.
+  // Chi ha comprato e chi ha ripreso la propria busta restano nascosti: per tutti è solo "venduta".
+  if (s.cur >= 0 && s.fase !== 'finale') {
+    v.serata = s.aste.slice(0, s.cur + 1).map((a, i) => Object.assign({ n: i + 1, etichetta: PG[a.pg].etichetta },
+      smascherati(s)[a.pg] ? { stato: 'svelata', pg: a.pg } : a.st === 'chiusa' ? { stato: 'venduta', prezzo: a.esito.prezzo } : { stato: a.st === 'aperta' ? 'asta' : 'lettura' }));
+  }
   if (s.cur >= 0 && s.fase !== 'finale') {
     const nome = (x) => giocatore(s, x).nome;
     v.buste = {
@@ -1480,13 +1498,13 @@ function vistaOspite(s, id, ora, T) {
         const p2 = perPg(s, a.pg);
         const aperta = a.stato === 'in_mano' && (a.letta || []).includes(id);
         return Object.assign({ n, etichetta: PG[a.pg].etichetta, stato: a.stato, aperta },
-          aperta ? { chi: { nome: p2.nome, personaggio: PG[a.pg].nome }, testo: PG[a.pg].testo, vizi: nomiVizi(a.pg) } : a.stato === 'salva' ? { testo: PG[a.pg].testo, vizi: nomiVizi(a.pg) } : {}, {
+          aperta ? { chi: { pg: a.pg, nome: p2.nome, personaggio: PG[a.pg].nome }, testo: PG[a.pg].testo, vizi: nomiVizi(a.pg) } : a.stato === 'salva' ? { testo: PG[a.pg].testo, vizi: nomiVizi(a.pg) } : {}, {
           vendita: a.vendita ? { a: nome(a.vendita.a), aId: a.vendita.a, prezzo: a.vendita.prezzo } : null });
       }),
       offerte: s.aste.map((a, i) => ({ a, n: i + 1 })).filter((x) => x.a.vendita && x.a.vendita.a === id && x.a.stato === 'in_mano').map(({ a, n }) => ({ n, etichetta: PG[a.pg].etichetta, da: nome(a.tit), prezzo: a.vendita.prezzo, aperta: (a.letta || []).includes(a.tit) })),
       rivelate: Object.entries(smascherati(s)).sort((x, y) => y[1].t - x[1].t).map(([pg, r]) => {
         const p2 = perPg(s, pg);
-        return { nome: p2.nome, personaggio: PG[pg].nome, testo: PG[pg].testo, vizi: nomiVizi(pg), come: r.come,
+        return { pg, nome: p2.nome, personaggio: PG[pg].nome, testo: PG[pg].testo, vizi: nomiVizi(pg), come: r.come,
           da: r.da != null ? nome(r.da) : 'il Conte (busta invenduta)', mia: p2.id === id, perdita: p2.id === id ? r.pagato : null, premio: r.da === id ? r.premio : null };
       }),
       giocatori: s.g.filter((x) => x.id !== id).map((x) => ({ id: x.id, nome: x.nome }))
@@ -1494,8 +1512,8 @@ function vistaOspite(s, id, ora, T) {
     const S = smascherati(s), L = accuse(s), mia = L.find((x) => x.da === id && x.esito == null);
     v.smaschera = {
       attive: busteAttive(s) && !s.pausa, penale: PENALE, premio: PREMIO, errore: ERRORE_ACCUSA, max: ACCUSA_MAX,
-      mia: mia ? { a: nome(mia.a), testo: mia.testo } : null,
-      esiti: L.filter((x) => x.da === id && x.esito && x.esito !== 'ritirata').slice(-3).reverse().map((x) => ({ a: nome(x.a), esito: x.esito, testo: x.testo })),
+      mia: mia ? { id: mia.a, a: nome(mia.a), testo: mia.testo } : null,
+      esiti: L.filter((x) => x.da === id && x.esito && x.esito !== 'ritirata').slice(-3).reverse().map((x) => ({ n: x.n, id: x.a, a: nome(x.a), esito: x.esito, testo: x.testo })),
       bersagli: s.g.filter((x) => x.id !== id && !S[x.pg]).map((x) => ({ id: x.id, nome: x.nome, personaggio: PG[x.pg].nome, letta: haLetto(s, id, x.pg) }))
     };
   }
@@ -1515,7 +1533,7 @@ function vistaOspite(s, id, ora, T) {
       fino: s.fase === 'processo' && s.pro.fino ? (s.pausa ? ora + (s.pro.fino - s.pausa.da) : s.pro.fino) : null
     };
   }
-  if (s.fase === 'voto') v.voto = { giurato: giurati(s).includes(id), tra: s.voto.tra.map((f) => giocatore(s, f).pg), mio: s.voto.voti[id] ? giocatore(s, s.voto.voti[id]).pg : null, round: s.voto.round };
+  if (s.fase === 'voto') v.voto = { giurato: giurati(s).includes(id), tra: s.voto.tra.map((f) => giocatore(s, f).pg), mio: s.voto.voti[id] ? giocatore(s, s.voto.voti[id]).pg : null, round: s.voto.round, arrivati: Object.keys(s.voto.voti).length, giurati: giurati(s).length };
   if (s.fase === 'scrutinio' || s.fase === 'verdetto') {
     const vv = s.voto;
     v.scrutinio = {
@@ -1574,7 +1592,7 @@ function vistaConte(s, ora, T, visti) {
     const L = accuse(s), nome = (x) => giocatore(s, x).nome;
     v.accuse = L.filter((x) => x.esito == null).map((x) => {
       const b = giocatore(s, x.a);
-      return { n: x.n, da: nome(x.da), a: b.nome, personaggio: PG[b.pg].nome, testo: x.testo, t: x.t, segreto: PG[b.pg].segreto, chiavi: CHIAVI[b.pg] || [], gia: !!smascherati(s)[b.pg] };
+      return { n: x.n, da: nome(x.da), a: b.nome, pg: b.pg, personaggio: PG[b.pg].nome, testo: x.testo, t: x.t, segreto: PG[b.pg].segreto, chiavi: CHIAVI[b.pg] || [], gia: !!smascherati(s)[b.pg] };
     });
     v.accuseFatte = L.filter((x) => x.esito && x.esito !== 'ritirata').slice(-12).reverse().map((x) => ({ n: x.n, da: nome(x.da), a: nome(x.a), esito: x.esito, testo: x.testo }));
     v.regoleAccuse = { penale: PENALE, premio: PREMIO, errore: ERRORE_ACCUSA };
@@ -1598,7 +1616,7 @@ function vistaConte(s, ora, T, visti) {
   if (s.fase === 'finale') {
     v.finale = { passo: s.fin.passo, svelati: s.fin.svelati, classifica: classifica(s),
       premiDaDare: s.fin.passo === 4 && s.fin.premi == null,
-      premi: (s.fin.premi || []).map((x) => ({ nome: giocatore(s, x.id).nome, punti: x.punti })) };
+      premi: (s.fin.premi || []).map((x) => ({ nome: giocatore(s, x.id).nome, pg: giocatore(s, x.id).pg, punti: x.punti })) };
     v.chiuse = s.aste.filter((a) => a.stato !== 'rivelata').map((a) => ({ proprietario: perPg(s, a.pg).nome, testo: PG[a.pg].testo }));
     if (s.ass) v.epilogo = PG[giocatore(s, s.ass).pg].epilogo;
   }
@@ -1688,9 +1706,9 @@ async function chiNelMondo(request, db, M) {
 async function entraProva(request, env) {
   const db = env.DB, b = await corpo(request);
   if (!b) return no(400, 'richiesta', 'Richiesta non valida.');
-  const chiave = chiaveDi(pulisci(b.nome), pulisci(b.cognome)), pin = String(b.pin == null ? '' : b.pin);
-  const sbagliato = () => no(401, 'credenziali', 'Nome o PIN non corrispondono.');
-  const o = chiave ? await db.prepare('SELECT * FROM prova_ospiti WHERE chiave = ?1').bind(chiave).first() : null;
+  const pin = String(b.pin == null ? '' : b.pin);
+  const sbagliato = () => no(401, 'credenziali', b.personaggio ? 'Il PIN non è giusto.' : 'Nome o PIN non corrispondono.');
+  const o = await cercaOspite(db, MONDO_PROVA, b);
   if (!o) return sbagliato();
   const ora = Date.now();
   if (o.blocco > ora) return no(429, 'blocco', 'Troppi tentativi. Riprova tra qualche minuto.');
@@ -1801,7 +1819,7 @@ async function apiConte(request, env, url, M) {
   const vista = async (cur, extra) => {
     if (!cur) {
       const os = ((await db.prepare('SELECT id, nome, cognome, personaggio FROM ' + M.ospiti + ' ORDER BY creato, id').all()).results || []);
-      return json(Object.assign({ gioco: false, prova: M.prova, ora: ora(), ospiti: os.map((o) => ({ id: o.id, nome: nomeMostrato(o.nome, o.cognome), personaggio: o.personaggio && PG[o.personaggio] ? PG[o.personaggio].nome : null })) }, extra || {}));
+      return json(Object.assign({ gioco: false, prova: M.prova, ora: ora(), ospiti: os.map((o) => ({ id: o.id, pg: o.personaggio || null, nome: nomeMostrato(o.nome, o.cognome), personaggio: o.personaggio && PG[o.personaggio] ? PG[o.personaggio].nome : null })) }, extra || {}));
     }
     return json(Object.assign({ gioco: true, v: cur.v }, vistaConte(cur.s, ora(), T, await vistiDa(db, M)), extra || {}));
   };
@@ -1911,6 +1929,23 @@ async function apiConte(request, env, url, M) {
   return vista(r.cur, r.esito && r.esito.errore ? { errore: r.esito.errore, messaggio: r.esito.messaggio } : {});
 }
 
+/* ---------- L'evento per il calendario, da serata.json ---------- */
+function oraItaliana(data, ora) { // "2026-12-18" + "19:30" in Italia -> istante UTC
+  const t = Date.parse(data + 'T' + ora + ':00Z'), p = {};
+  new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Rome', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(new Date(t)).forEach((x) => { p[x.type] = x.value; });
+  return t - (Date.parse(p.year + '-' + p.month + '-' + p.day + 'T' + p.hour + ':' + p.minute + ':00Z') - t);
+}
+async function calendario(url, env) {
+  const c = await env.ASSETS.fetch(new Request(new URL('/serata.json', url))).then((r) => r.json());
+  if (!/^\d{4}-\d\d-\d\d$/.test(c.data || '')) return no(404, 'data', 'La data non è ancora decisa.');
+  const da = oraItaliana(c.data, /^\d\d:\d\d$/.test(c.ora || '') ? c.ora : '20:00');
+  const utc = (t) => new Date(t).toISOString().replace(/[-:]|\.\d+/g, ''), riga = (s) => String(s || '').replace(/([\\;,])/g, '\\$1').replace(/\n/g, '\\n');
+  const t = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//La Busta Nera//IT', 'METHOD:PUBLISH', 'BEGIN:VEVENT', 'UID:busta-nera-' + c.data + '@' + url.hostname, 'DTSTAMP:' + utc(Date.now()),
+    'DTSTART:' + utc(da), 'DTEND:' + utc(da + 5 * 3600 * 1000), 'SUMMARY:La Busta Nera', 'LOCATION:' + riga([c.luogo, c.indirizzo].filter(Boolean).join(', ')),
+    'DESCRIPTION:' + riga('Il Gran Ballo d’Inverno del Conte Ottavio Ardenghi. Porta il telefono carico e ' + EURO_A_TESTA + ' euro. ' + url.origin), 'URL:' + url.origin, 'END:VEVENT', 'END:VCALENDAR'];
+  return new Response(t.join('\r\n') + '\r\n', { headers: { 'content-type': 'text/calendar; charset=utf-8', 'content-disposition': 'attachment; filename="busta-nera.ics"', 'cache-control': 'no-store' } });
+}
+
 /* ---------- Ingresso ---------- */
 export default {
   async fetch(request, env) {
@@ -1922,6 +1957,9 @@ export default {
       const p = url.pathname, m = request.method;
       if (p === '/api/gioco' || p.startsWith('/api/gioco/')) return await apiGioco(request, env, url, MONDO_VERO);
       if (p === '/api/conte' || p.startsWith('/api/conte/')) return await apiConte(request, env, url, MONDO_VERO);
+      if (p === '/api/ingresso' && m === 'GET') return await ingresso(env.DB, MONDO_VERO);
+      if (p === '/api/prova/ingresso' && m === 'GET') return await ingresso(env.DB, MONDO_PROVA);
+      if (p === '/api/calendario.ics' && m === 'GET') return await calendario(url, env);
       if (p === '/api/prova/entra') return m === 'POST' ? await entraProva(request, env) : no(405, 'metodo', 'Metodo non valido.');
       if (p === '/api/prova/esci') return m === 'POST' ? await esciProva(request, env) : no(405, 'metodo', 'Metodo non valido.');
       if (p === '/api/prova/gioco' || p.startsWith('/api/prova/gioco/')) return await apiGioco(request, env, url, MONDO_PROVA);
